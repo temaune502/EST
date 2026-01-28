@@ -1,0 +1,10 @@
+import std
+
+def test():
+    s = "hello"
+    u = std.String.upper(s)
+    print("UPPER IS:", u)
+    l = std.String.lower(s)
+    print("lower is:", l)
+
+test()

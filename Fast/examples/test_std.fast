@@ -1,0 +1,38 @@
+import std
+
+def main():
+    # Тест Math
+    std.log("Testing Math:")
+    std.log("Pi: " + str(std.Math.pi))
+    std.log("Sqrt(16): " + str(std.Math.sqrt(16)))
+    std.log("Max(10, 20): " + str(std.Math.max(10, 20)))
+
+    # Тест Utils
+    std.log("\nTesting Utils:")
+    nums = [1, 2, 3, 4, 5]
+    
+    def double(x): return x * 2
+    doubled = std.Utils.map(double, nums)
+    std.log("Doubled: " + str(doubled))
+    
+    def is_even(x): return x % 2 == 0
+    evens = std.Utils.filter(is_even, nums)
+    std.log("Evens: " + str(evens))
+    
+    std.log("Range(0, 5): " + str(std.Utils.range(0, 5)))
+    std.log("Reverse([1, 2, 3]): " + str(std.Utils.reverse([1, 2, 3])))
+    std.log("Contains(nums, 3): " + str(std.Utils.contains(nums, 3)))
+
+    # Тест System
+    std.log("\nTesting System:")
+    std.log("OS: " + str(std.System.platform()))
+    
+    # Робота з файлами
+    std.log("Writing to test_std.txt...")
+    std.System.IO.write_file("test_std.txt", "Привіт зі стандартної бібліотеки!")
+    content = std.System.IO.read_file("test_std.txt")
+    std.log("File content: " + content)
+
+    std.log("\nAll tests passed!")
+
+main()

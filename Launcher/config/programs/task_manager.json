@@ -1,0 +1,16 @@
+{
+    "name": "Task Manager",
+    "path": "C:\\Windows\\system32\\taskmgr.exe",
+    "workdir": "C:\\Windows\\system32",
+    "args": "",
+    "icon": "icons\\task_manager.png",
+    "color": "#1e1e1e",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 2,
+    "pos": [
+        1180,
+        530
+    ]
+}

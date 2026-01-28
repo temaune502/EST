@@ -1,0 +1,1042 @@
+Disassembling modern_gui.fastc...
+Metadata:
+  version: 0.3.1
+  compilation_time: 2026-01-03 21:26:56
+  included_files: ['C:\\Users\\temaune\\Desktop\\EST-dev\\Fast\\modern_gui.fast']
+  compilation_path: C:\Users\temaune\Desktop\EST-dev\Fast
+--------------------------------------------------
+--- Scope: Main ---
+Constants Table:
+  [0]: 'sys'
+  [1]: 'os'
+  [2]: 'json'
+  [3]: 'socket'
+  [4]: 'PySide6.QtWidgets'
+  [5]: 'PySide6.QtCore'
+  [6]: 'PySide6.QtGui'
+  [7]: 'client'
+  [8]: 'effects'
+  [9]: 'Rainbow'
+  [10]: 'Matrix'
+  [11]: 'Pulse'
+  [12]: 'Wave'
+  [13]: 'Solid'
+  [14]: True
+  [15]: ('hex_color', 'amount')
+  [16]: <Nested Bytecode Object>
+  [17]: ('text', 'color')
+  [18]: <Nested Bytecode Object>
+  [19]: None
+  [20]: ()
+  [21]: <Nested Bytecode Object>
+  [22]: ('win',)
+  [23]: <Nested Bytecode Object>
+  [24]: <Nested Bytecode Object>
+  [25]: <Nested Bytecode Object>
+Names Table:
+  [0]: import_module
+  [1]: sys
+  [2]: os
+  [3]: json
+  [4]: socket
+  [5]: QtWidgets
+  [6]: QtCore
+  [7]: QtGui
+  [8]: client
+  [9]: effects
+  [10]: UDPClient
+  [11]: MockEffects
+  [12]: effects_exists
+  [13]: EffectRegistry
+  [14]: Qt
+  [15]: QTimer
+  [16]: QSize
+  [17]: QColor
+  [18]: QFont
+  [19]: QPalette
+  [20]: darken_color
+  [21]: create_modern_button
+  [22]: WallpaperController
+  [23]: window
+  [24]: status_label
+  [25]: fx_list
+  [26]: preset_list
+  [27]: _bg_state
+  [28]: get_presets_list
+  [29]: init_ui
+  [30]: update_status
+  [31]: main
+
+  0000  LOAD_NAME            0 (import_module)
+  0002  PUSH_CONST           0 ('sys')
+  0004  CALL_FUNCTION        1
+  0006  STORE_NAME           1 (sys)
+  0008  LOAD_NAME            0 (import_module)
+  0010  PUSH_CONST           1 ('os')
+  0012  CALL_FUNCTION        1
+  0014  STORE_NAME           2 (os)
+  0016  LOAD_NAME            0 (import_module)
+  0018  PUSH_CONST           2 ('json')
+  0020  CALL_FUNCTION        1
+  0022  STORE_NAME           3 (json)
+  0024  LOAD_NAME            0 (import_module)
+  0026  PUSH_CONST           3 ('socket')
+  0028  CALL_FUNCTION        1
+  0030  STORE_NAME           4 (socket)
+  0032  LOAD_NAME            0 (import_module)
+  0034  PUSH_CONST           4 ('PySide6.QtWidgets')
+  0036  CALL_FUNCTION        1
+  0038  STORE_NAME           5 (QtWidgets)
+  0040  LOAD_NAME            0 (import_module)
+  0042  PUSH_CONST           5 ('PySide6.QtCore')
+  0044  CALL_FUNCTION        1
+  0046  STORE_NAME           6 (QtCore)
+  0048  LOAD_NAME            0 (import_module)
+  0050  PUSH_CONST           6 ('PySide6.QtGui')
+  0052  CALL_FUNCTION        1
+  0054  STORE_NAME           7 (QtGui)
+  0056  LOAD_NAME            0 (import_module)
+  0058  PUSH_CONST           7 ('client')
+  0060  CALL_FUNCTION        1
+  0062  STORE_NAME           8 (client)
+  0064  LOAD_NAME            0 (import_module)
+  0066  PUSH_CONST           8 ('effects')
+  0068  CALL_FUNCTION        1
+  0070  STORE_NAME           9 (effects)
+  0072  LOAD_NAME            8 (client)
+  0074  LOAD_ATTR            10 (UDPClient)
+  0076  STORE_NAME           10 (UDPClient)
+  0078  BUILD_NAMESPACE      11 (MockEffects)
+  0080  ENTER_NAMESPACE
+  0081  PUSH_CONST           9 ('Rainbow')
+  0083  BUILD_MAP            0
+  0085  PUSH_CONST           10 ('Matrix')
+  0087  BUILD_MAP            0
+  0089  PUSH_CONST           11 ('Pulse')
+  0091  BUILD_MAP            0
+  0093  PUSH_CONST           12 ('Wave')
+  0095  BUILD_MAP            0
+  0097  PUSH_CONST           13 ('Solid')
+  0099  BUILD_MAP            0
+  0101  BUILD_MAP            5
+  0103  STORE_NAME           9 (effects)
+  0105  EXIT_NAMESPACE
+  0106  STORE_NAME           11 (MockEffects)
+  0108  PUSH_CONST           14 (True)
+  0110  STORE_NAME           12 (effects_exists)
+  0112  LOAD_NAME            9 (effects)
+  0114  LOAD_ATTR            13 (EffectRegistry)
+  0116  STORE_NAME           13 (EffectRegistry)
+  0118  LOAD_NAME            6 (QtCore)
+  0120  LOAD_ATTR            14 (Qt)
+  0122  STORE_NAME           14 (Qt)
+  0124  LOAD_NAME            6 (QtCore)
+  0126  LOAD_ATTR            15 (QTimer)
+  0128  STORE_NAME           15 (QTimer)
+  0130  LOAD_NAME            6 (QtCore)
+  0132  LOAD_ATTR            16 (QSize)
+  0134  STORE_NAME           16 (QSize)
+  0136  LOAD_NAME            7 (QtGui)
+  0138  LOAD_ATTR            17 (QColor)
+  0140  STORE_NAME           17 (QColor)
+  0142  LOAD_NAME            7 (QtGui)
+  0144  LOAD_ATTR            18 (QFont)
+  0146  STORE_NAME           18 (QFont)
+  0148  LOAD_NAME            7 (QtGui)
+  0150  LOAD_ATTR            19 (QPalette)
+  0152  STORE_NAME           19 (QPalette)
+  [darken_color:]
+  0154  PUSH_CONST           15 (('hex_color', 'amount'))
+  0156  PUSH_CONST           16 (<Bytecode Object>)
+  0158  MAKE_FUNCTION        20 (darken_color)
+  0160  2
+  0161  STORE_NAME           20 (darken_color)
+  [create_modern_button:]
+  0163  PUSH_CONST           17 (('text', 'color'))
+  0165  PUSH_CONST           18 (<Bytecode Object>)
+  0167  MAKE_FUNCTION        21 (create_modern_button)
+  0169  2
+  0170  STORE_NAME           21 (create_modern_button)
+  0172  BUILD_NAMESPACE      22 (WallpaperController)
+  0174  ENTER_NAMESPACE
+  0175  PUSH_CONST           19 (None)
+  0177  STORE_NAME           23 (window)
+  0179  PUSH_CONST           19 (None)
+  0181  STORE_NAME           8 (client)
+  0183  PUSH_CONST           19 (None)
+  0185  STORE_NAME           24 (status_label)
+  0187  PUSH_CONST           19 (None)
+  0189  STORE_NAME           25 (fx_list)
+  0191  PUSH_CONST           19 (None)
+  0193  STORE_NAME           26 (preset_list)
+  0195  PUSH_CONST           14 (True)
+  0197  STORE_NAME           27 (_bg_state)
+  [WallpaperController.get_presets_list:]
+  0199  PUSH_CONST           20 (())
+  0201  PUSH_CONST           21 (<Bytecode Object>)
+  0203  MAKE_FUNCTION        28 (get_presets_list)
+  0205  0
+  0206  STORE_NAME           28 (get_presets_list)
+  [WallpaperController.init_ui:]
+  0208  PUSH_CONST           22 (('win',))
+  0210  PUSH_CONST           23 (<Bytecode Object>)
+  0212  MAKE_FUNCTION        29 (init_ui)
+  0214  1
+  0215  STORE_NAME           29 (init_ui)
+  [WallpaperController.update_status:]
+  0217  PUSH_CONST           20 (())
+  0219  PUSH_CONST           24 (<Bytecode Object>)
+  0221  MAKE_FUNCTION        30 (update_status)
+  0223  0
+  0224  STORE_NAME           30 (update_status)
+  0226  EXIT_NAMESPACE
+  0227  STORE_NAME           22 (WallpaperController)
+  [main:]
+  0229  PUSH_CONST           20 (())
+  0231  PUSH_CONST           25 (<Bytecode Object>)
+  0233  MAKE_FUNCTION        31 (main)
+  0235  0
+  0236  STORE_NAME           31 (main)
+  0238  LOAD_NAME            31 (main)
+  0240  CALL_FUNCTION        0
+  0242  POP_TOP
+  0243  RETURN_VALUE
+
+  --- Scope: Nested Func (const[16]) ---
+    0000  LOAD_NAME            0 (QColor)
+    0002  LOAD_NAME            1 (hex_color)
+    0004  CALL_FUNCTION        1
+    0006  STORE_NAME           2 (color)
+    0008  LOAD_NAME            2 (color)
+    0010  LOAD_ATTR            3 (getHsv)
+    0012  CALL_FUNCTION        0
+    0014  UNPACK_SEQUENCE      4
+    0016  STORE_NAME           4 (h)
+    0018  STORE_NAME           5 (s)
+    0020  STORE_NAME           6 (v)
+    0022  STORE_NAME           7 (a)
+    0024  LOAD_NAME            6 (v)
+    0026  LOAD_NAME            8 (amount)
+    0028  BINARY_OP            -
+    0030  STORE_NAME           9 (new_v)
+    0032  LOAD_NAME            9 (new_v)
+    0034  PUSH_CONST           0 (0)
+    0036  BINARY_OP            <
+    0038  POP_JUMP_IF_FALSE    44
+    0040  PUSH_CONST           0 (0)
+    0042  STORE_NAME           9 (new_v)
+    0044  LOAD_NAME            2 (color)
+    0046  LOAD_ATTR            10 (setHsv)
+    0048  LOAD_NAME            4 (h)
+    0050  LOAD_NAME            5 (s)
+    0052  LOAD_NAME            9 (new_v)
+    0054  LOAD_NAME            7 (a)
+    0056  CALL_FUNCTION        4
+    0058  POP_TOP
+    0059  LOAD_NAME            2 (color)
+    0061  LOAD_ATTR            11 (name)
+    0063  CALL_FUNCTION        0
+    0065  RETURN_VALUE
+    0066  PUSH_CONST           1 (None)
+    0068  RETURN_VALUE
+
+  --- Scope: Nested Func (const[18]) ---
+    0000  LOAD_NAME            0 (QtWidgets)
+    0002  LOAD_ATTR            1 (QPushButton)
+    0004  LOAD_NAME            2 (text)
+    0006  CALL_FUNCTION        1
+    0008  STORE_NAME           3 (btn)
+    0010  LOAD_NAME            4 (darken_color)
+    0012  LOAD_NAME            5 (color)
+    0014  PUSH_CONST           0 (20)
+    0016  CALL_FUNCTION        2
+    0018  STORE_NAME           6 (d1)
+    0020  LOAD_NAME            4 (darken_color)
+    0022  LOAD_NAME            5 (color)
+    0024  PUSH_CONST           1 (40)
+    0026  CALL_FUNCTION        2
+    0028  STORE_NAME           7 (d2)
+    0030  PUSH_CONST           2 ('QPushButton { background-color: ')
+    0032  LOAD_NAME            5 (color)
+    0034  BINARY_OP            +
+    0036  PUSH_CONST           3 ('; color: white; border-radius: 0px; padding: 6px; font-size: 12px; font-weight: bold; border: 1px solid rgba(255,255,255,0.1); } ')
+    0038  BINARY_OP            +
+    0040  STORE_NAME           8 (style)
+    0042  LOAD_NAME            8 (style)
+    0044  PUSH_CONST           4 ('QPushButton:hover { background-color: ')
+    0046  BINARY_OP            +
+    0048  LOAD_NAME            6 (d1)
+    0050  BINARY_OP            +
+    0052  PUSH_CONST           5 ('; border: 1px solid rgba(255,255,255,0.3); } ')
+    0054  BINARY_OP            +
+    0056  STORE_NAME           8 (style)
+    0058  LOAD_NAME            8 (style)
+    0060  PUSH_CONST           6 ('QPushButton:pressed { background-color: ')
+    0062  BINARY_OP            +
+    0064  LOAD_NAME            7 (d2)
+    0066  BINARY_OP            +
+    0068  PUSH_CONST           7 ('; }')
+    0070  BINARY_OP            +
+    0072  STORE_NAME           8 (style)
+    0074  LOAD_NAME            3 (btn)
+    0076  LOAD_ATTR            9 (setStyleSheet)
+    0078  LOAD_NAME            8 (style)
+    0080  CALL_FUNCTION        1
+    0082  POP_TOP
+    0083  LOAD_NAME            3 (btn)
+    0085  RETURN_VALUE
+    0086  PUSH_CONST           8 (None)
+    0088  RETURN_VALUE
+
+  --- Scope: Nested Func (const[21]) ---
+    0000  BUILD_LIST           0
+    0002  STORE_NAME           0 (presets)
+    0004  LOAD_NAME            1 (os)
+    0006  LOAD_ATTR            2 (path)
+    0008  LOAD_ATTR            3 (join)
+    0010  LOAD_NAME            1 (os)
+    0012  LOAD_ATTR            2 (path)
+    0014  LOAD_ATTR            4 (dirname)
+    0016  LOAD_NAME            1 (os)
+    0018  LOAD_ATTR            5 (getcwd)
+    0020  CALL_FUNCTION        0
+    0022  CALL_FUNCTION        1
+    0024  PUSH_CONST           0 ('DynamicWallpaper')
+    0026  PUSH_CONST           1 ('presets')
+    0028  CALL_FUNCTION        3
+    0030  STORE_NAME           6 (preset_dir)
+    0032  LOAD_NAME            1 (os)
+    0034  LOAD_ATTR            2 (path)
+    0036  LOAD_ATTR            7 (exists)
+    0038  LOAD_NAME            6 (preset_dir)
+    0040  CALL_FUNCTION        1
+    0042  POP_JUMP_IF_FALSE    86
+    0044  LOAD_NAME            1 (os)
+    0046  LOAD_ATTR            8 (listdir)
+    0048  LOAD_NAME            6 (preset_dir)
+    0050  CALL_FUNCTION        1
+    0052  GET_ITER
+    0053  FOR_ITER             86
+    0055  STORE_NAME           9 (file)
+    0057  LOAD_NAME            9 (file)
+    0059  LOAD_ATTR            10 (endswith)
+    0061  PUSH_CONST           2 ('.json')
+    0063  CALL_FUNCTION        1
+    0065  POP_JUMP_IF_FALSE    84
+    0067  LOAD_NAME            0 (presets)
+    0069  LOAD_ATTR            11 (append)
+    0071  LOAD_NAME            9 (file)
+    0073  LOAD_ATTR            12 (replace)
+    0075  PUSH_CONST           2 ('.json')
+    0077  PUSH_CONST           3 ('')
+    0079  CALL_FUNCTION        2
+    0081  CALL_FUNCTION        1
+    0083  POP_TOP
+    0084  JUMP_ABSOLUTE        53
+    0086  LOAD_NAME            0 (presets)
+    0088  RETURN_VALUE
+    0089  PUSH_CONST           4 (None)
+    0091  RETURN_VALUE
+
+  --- Scope: Nested Func (const[23]) ---
+    0000  LOAD_NAME            0 (QPalette)
+    0002  CALL_FUNCTION        0
+    0004  STORE_NAME           1 (palette)
+    0006  LOAD_NAME            1 (palette)
+    0008  LOAD_ATTR            2 (setColor)
+    0010  LOAD_NAME            0 (QPalette)
+    0012  LOAD_ATTR            3 (Window)
+    0014  LOAD_NAME            4 (QColor)
+    0016  PUSH_CONST           0 (25)
+    0018  PUSH_CONST           0 (25)
+    0020  PUSH_CONST           1 (28)
+    0022  CALL_FUNCTION        3
+    0024  CALL_FUNCTION        2
+    0026  POP_TOP
+    0027  LOAD_NAME            1 (palette)
+    0029  LOAD_ATTR            2 (setColor)
+    0031  LOAD_NAME            0 (QPalette)
+    0033  LOAD_ATTR            5 (WindowText)
+    0035  LOAD_NAME            6 (Qt)
+    0037  LOAD_ATTR            7 (white)
+    0039  CALL_FUNCTION        2
+    0041  POP_TOP
+    0042  LOAD_NAME            8 (win)
+    0044  LOAD_ATTR            9 (setPalette)
+    0046  LOAD_NAME            1 (palette)
+    0048  CALL_FUNCTION        1
+    0050  POP_TOP
+    0051  LOAD_NAME            10 (QtWidgets)
+    0053  LOAD_ATTR            11 (QWidget)
+    0055  CALL_FUNCTION        0
+    0057  STORE_NAME           12 (central)
+    0059  LOAD_NAME            8 (win)
+    0061  LOAD_ATTR            13 (setCentralWidget)
+    0063  LOAD_NAME            12 (central)
+    0065  CALL_FUNCTION        1
+    0067  POP_TOP
+    0068  LOAD_NAME            10 (QtWidgets)
+    0070  LOAD_ATTR            14 (QVBoxLayout)
+    0072  LOAD_NAME            12 (central)
+    0074  CALL_FUNCTION        1
+    0076  STORE_NAME           15 (main_layout)
+    0078  LOAD_NAME            15 (main_layout)
+    0080  LOAD_ATTR            16 (setSpacing)
+    0082  PUSH_CONST           2 (10)
+    0084  CALL_FUNCTION        1
+    0086  POP_TOP
+    0087  LOAD_NAME            15 (main_layout)
+    0089  LOAD_ATTR            17 (setContentsMargins)
+    0091  PUSH_CONST           3 (15)
+    0093  PUSH_CONST           3 (15)
+    0095  PUSH_CONST           3 (15)
+    0097  PUSH_CONST           3 (15)
+    0099  CALL_FUNCTION        4
+    0101  POP_TOP
+    0102  LOAD_NAME            10 (QtWidgets)
+    0104  LOAD_ATTR            18 (QLabel)
+    0106  PUSH_CONST           4 ('HWE CONTROL (FAST)')
+    0108  CALL_FUNCTION        1
+    0110  STORE_NAME           19 (header)
+    0112  LOAD_NAME            19 (header)
+    0114  LOAD_ATTR            20 (setFont)
+    0116  LOAD_NAME            21 (QFont)
+    0118  PUSH_CONST           5 ('Segoe UI')
+    0120  PUSH_CONST           6 (14)
+    0122  LOAD_NAME            21 (QFont)
+    0124  LOAD_ATTR            22 (Bold)
+    0126  CALL_FUNCTION        3
+    0128  CALL_FUNCTION        1
+    0130  POP_TOP
+    0131  LOAD_NAME            19 (header)
+    0133  LOAD_ATTR            23 (setAlignment)
+    0135  LOAD_NAME            6 (Qt)
+    0137  LOAD_ATTR            24 (AlignCenter)
+    0139  CALL_FUNCTION        1
+    0141  POP_TOP
+    0142  LOAD_NAME            15 (main_layout)
+    0144  LOAD_ATTR            25 (addWidget)
+    0146  LOAD_NAME            19 (header)
+    0148  CALL_FUNCTION        1
+    0150  POP_TOP
+    0151  LOAD_NAME            10 (QtWidgets)
+    0153  LOAD_ATTR            18 (QLabel)
+    0155  PUSH_CONST           7 ('STATUS: CONNECTING')
+    0157  CALL_FUNCTION        1
+    0159  LOAD_NAME            26 (WallpaperController)
+    0161  STORE_ATTR           27 (status_label)
+    0163  LOAD_NAME            26 (WallpaperController)
+    0165  LOAD_ATTR            27 (status_label)
+    0167  LOAD_ATTR            20 (setFont)
+    0169  LOAD_NAME            21 (QFont)
+    0171  PUSH_CONST           5 ('Segoe UI')
+    0173  PUSH_CONST           8 (9)
+    0175  LOAD_NAME            21 (QFont)
+    0177  LOAD_ATTR            22 (Bold)
+    0179  CALL_FUNCTION        3
+    0181  CALL_FUNCTION        1
+    0183  POP_TOP
+    0184  LOAD_NAME            26 (WallpaperController)
+    0186  LOAD_ATTR            27 (status_label)
+    0188  LOAD_ATTR            28 (setStyleSheet)
+    0190  PUSH_CONST           9 ('color: #f1c40f;')
+    0192  CALL_FUNCTION        1
+    0194  POP_TOP
+    0195  LOAD_NAME            26 (WallpaperController)
+    0197  LOAD_ATTR            27 (status_label)
+    0199  LOAD_ATTR            23 (setAlignment)
+    0201  LOAD_NAME            6 (Qt)
+    0203  LOAD_ATTR            24 (AlignCenter)
+    0205  CALL_FUNCTION        1
+    0207  POP_TOP
+    0208  LOAD_NAME            15 (main_layout)
+    0210  LOAD_ATTR            25 (addWidget)
+    0212  LOAD_NAME            26 (WallpaperController)
+    0214  LOAD_ATTR            27 (status_label)
+    0216  CALL_FUNCTION        1
+    0218  POP_TOP
+    0219  LOAD_NAME            10 (QtWidgets)
+    0221  LOAD_ATTR            29 (QScrollArea)
+    0223  CALL_FUNCTION        0
+    0225  STORE_NAME           30 (scroll)
+    0227  LOAD_NAME            30 (scroll)
+    0229  LOAD_ATTR            31 (setWidgetResizable)
+    0231  PUSH_CONST           10 (True)
+    0233  CALL_FUNCTION        1
+    0235  POP_TOP
+    0236  LOAD_NAME            30 (scroll)
+    0238  LOAD_ATTR            32 (setFrameShape)
+    0240  LOAD_NAME            10 (QtWidgets)
+    0242  LOAD_ATTR            33 (QFrame)
+    0244  LOAD_ATTR            34 (NoFrame)
+    0246  CALL_FUNCTION        1
+    0248  POP_TOP
+    0249  LOAD_NAME            30 (scroll)
+    0251  LOAD_ATTR            28 (setStyleSheet)
+    0253  PUSH_CONST           11 ('background: transparent;')
+    0255  CALL_FUNCTION        1
+    0257  POP_TOP
+    0258  LOAD_NAME            10 (QtWidgets)
+    0260  LOAD_ATTR            11 (QWidget)
+    0262  CALL_FUNCTION        0
+    0264  STORE_NAME           35 (scroll_content)
+    0266  LOAD_NAME            10 (QtWidgets)
+    0268  LOAD_ATTR            14 (QVBoxLayout)
+    0270  LOAD_NAME            35 (scroll_content)
+    0272  CALL_FUNCTION        1
+    0274  STORE_NAME           36 (scroll_layout)
+    0276  LOAD_NAME            36 (scroll_layout)
+    0278  LOAD_ATTR            16 (setSpacing)
+    0280  PUSH_CONST           12 (12)
+    0282  CALL_FUNCTION        1
+    0284  POP_TOP
+    0285  LOAD_NAME            10 (QtWidgets)
+    0287  LOAD_ATTR            37 (QGroupBox)
+    0289  PUSH_CONST           13 ('EFFECTS')
+    0291  CALL_FUNCTION        1
+    0293  STORE_NAME           38 (fx_group)
+    0295  LOAD_NAME            38 (fx_group)
+    0297  LOAD_ATTR            28 (setStyleSheet)
+    0299  PUSH_CONST           14 ('QGroupBox { color: #888; font-size: 10px; font-weight: bold; border: 1px solid #333; margin-top: 10px; padding-top: 10px; border-radius: 0px; }')
+    0301  CALL_FUNCTION        1
+    0303  POP_TOP
+    0304  LOAD_NAME            10 (QtWidgets)
+    0306  LOAD_ATTR            14 (QVBoxLayout)
+    0308  CALL_FUNCTION        0
+    0310  STORE_NAME           39 (fx_layout)
+    0312  LOAD_NAME            10 (QtWidgets)
+    0314  LOAD_ATTR            40 (QListWidget)
+    0316  CALL_FUNCTION        0
+    0318  LOAD_NAME            26 (WallpaperController)
+    0320  STORE_ATTR           41 (fx_list)
+    0322  LOAD_NAME            26 (WallpaperController)
+    0324  LOAD_ATTR            41 (fx_list)
+    0326  LOAD_ATTR            28 (setStyleSheet)
+    0328  PUSH_CONST           15 ('QListWidget { background-color: #1e1e21; border: 1px solid #333; border-radius: 0px; color: #ccc; font-size: 11px; } QListWidget::item { padding: 6px; border-bottom: 1px solid #282828; } QListWidget::item:selected { background-color: #3498db; color: white; }')
+    0330  CALL_FUNCTION        1
+    0332  POP_TOP
+    0333  BUILD_LIST           0
+    0335  STORE_NAME           42 (effects_list)
+    0337  LOAD_NAME            43 (effects_exists)
+    0339  POP_JUMP_IF_FALSE    361
+    0341  LOAD_NAME            44 (EffectRegistry)
+    0343  CALL_FUNCTION        0
+    0345  STORE_NAME           45 (registry)
+    0347  LOAD_NAME            46 (sorted)
+    0349  LOAD_NAME            45 (registry)
+    0351  LOAD_ATTR            47 (effects)
+    0353  LOAD_ATTR            48 (keys)
+    0355  CALL_FUNCTION        0
+    0357  CALL_FUNCTION        1
+    0359  STORE_NAME           42 (effects_list)
+    0361  LOAD_NAME            49 (len)
+    0363  LOAD_NAME            42 (effects_list)
+    0365  CALL_FUNCTION        1
+    0367  PUSH_CONST           16 (0)
+    0369  BINARY_OP            ==
+    0371  POP_JUMP_IF_FALSE    387
+    0373  LOAD_NAME            46 (sorted)
+    0375  LOAD_NAME            50 (MockEffects)
+    0377  LOAD_ATTR            47 (effects)
+    0379  LOAD_ATTR            48 (keys)
+    0381  CALL_FUNCTION        0
+    0383  CALL_FUNCTION        1
+    0385  STORE_NAME           42 (effects_list)
+    0387  LOAD_NAME            42 (effects_list)
+    0389  GET_ITER
+    0390  FOR_ITER             407
+    0392  STORE_NAME           51 (fx)
+    0394  LOAD_NAME            26 (WallpaperController)
+    0396  LOAD_ATTR            41 (fx_list)
+    0398  LOAD_ATTR            52 (addItem)
+    0400  LOAD_NAME            51 (fx)
+    0402  CALL_FUNCTION        1
+    0404  POP_TOP
+    0405  JUMP_ABSOLUTE        390
+    0407  PUSH_CONST           17 (('item',))
+    0409  PUSH_CONST           18 (<Bytecode Object>)
+    0411  MAKE_FUNCTION        53 (on_fx_clicked)
+    0413  1
+    0414  STORE_NAME           53 (on_fx_clicked)
+    0416  LOAD_NAME            26 (WallpaperController)
+    0418  LOAD_ATTR            41 (fx_list)
+    0420  LOAD_ATTR            54 (itemDoubleClicked)
+    0422  LOAD_ATTR            55 (connect)
+    0424  LOAD_NAME            53 (on_fx_clicked)
+    0426  CALL_FUNCTION        1
+    0428  POP_TOP
+    0429  LOAD_NAME            39 (fx_layout)
+    0431  LOAD_ATTR            25 (addWidget)
+    0433  LOAD_NAME            26 (WallpaperController)
+    0435  LOAD_ATTR            41 (fx_list)
+    0437  CALL_FUNCTION        1
+    0439  POP_TOP
+    0440  LOAD_NAME            56 (create_modern_button)
+    0442  PUSH_CONST           19 ('APPLY EFFECT')
+    0444  PUSH_CONST           20 ('#2980b9')
+    0446  CALL_FUNCTION        2
+    0448  STORE_NAME           57 (btn_apply)
+    0450  LOAD_NAME            57 (btn_apply)
+    0452  LOAD_ATTR            58 (clicked)
+    0454  LOAD_ATTR            55 (connect)
+    0456  LOAD_NAME            53 (on_fx_clicked)
+    0458  CALL_FUNCTION        1
+    0460  POP_TOP
+    0461  LOAD_NAME            39 (fx_layout)
+    0463  LOAD_ATTR            25 (addWidget)
+    0465  LOAD_NAME            57 (btn_apply)
+    0467  CALL_FUNCTION        1
+    0469  POP_TOP
+    0470  LOAD_NAME            38 (fx_group)
+    0472  LOAD_ATTR            59 (setLayout)
+    0474  LOAD_NAME            39 (fx_layout)
+    0476  CALL_FUNCTION        1
+    0478  POP_TOP
+    0479  LOAD_NAME            36 (scroll_layout)
+    0481  LOAD_ATTR            25 (addWidget)
+    0483  LOAD_NAME            38 (fx_group)
+    0485  CALL_FUNCTION        1
+    0487  POP_TOP
+    0488  LOAD_NAME            10 (QtWidgets)
+    0490  LOAD_ATTR            37 (QGroupBox)
+    0492  PUSH_CONST           21 ('PRESETS')
+    0494  CALL_FUNCTION        1
+    0496  STORE_NAME           60 (preset_group)
+    0498  LOAD_NAME            60 (preset_group)
+    0500  LOAD_ATTR            28 (setStyleSheet)
+    0502  LOAD_NAME            38 (fx_group)
+    0504  LOAD_ATTR            61 (styleSheet)
+    0506  CALL_FUNCTION        0
+    0508  CALL_FUNCTION        1
+    0510  POP_TOP
+    0511  LOAD_NAME            10 (QtWidgets)
+    0513  LOAD_ATTR            14 (QVBoxLayout)
+    0515  CALL_FUNCTION        0
+    0517  STORE_NAME           62 (preset_layout)
+    0519  LOAD_NAME            10 (QtWidgets)
+    0521  LOAD_ATTR            40 (QListWidget)
+    0523  CALL_FUNCTION        0
+    0525  LOAD_NAME            26 (WallpaperController)
+    0527  STORE_ATTR           63 (preset_list)
+    0529  LOAD_NAME            26 (WallpaperController)
+    0531  LOAD_ATTR            63 (preset_list)
+    0533  LOAD_ATTR            28 (setStyleSheet)
+    0535  LOAD_NAME            26 (WallpaperController)
+    0537  LOAD_ATTR            41 (fx_list)
+    0539  LOAD_ATTR            61 (styleSheet)
+    0541  CALL_FUNCTION        0
+    0543  CALL_FUNCTION        1
+    0545  POP_TOP
+    0546  LOAD_NAME            26 (WallpaperController)
+    0548  LOAD_ATTR            64 (get_presets_list)
+    0550  CALL_FUNCTION        0
+    0552  STORE_NAME           65 (presets)
+    0554  LOAD_NAME            65 (presets)
+    0556  GET_ITER
+    0557  FOR_ITER             574
+    0559  STORE_NAME           66 (p)
+    0561  LOAD_NAME            26 (WallpaperController)
+    0563  LOAD_ATTR            63 (preset_list)
+    0565  LOAD_ATTR            52 (addItem)
+    0567  LOAD_NAME            66 (p)
+    0569  CALL_FUNCTION        1
+    0571  POP_TOP
+    0572  JUMP_ABSOLUTE        557
+    0574  PUSH_CONST           17 (('item',))
+    0576  PUSH_CONST           22 (<Bytecode Object>)
+    0578  MAKE_FUNCTION        67 (on_preset_clicked)
+    0580  1
+    0581  STORE_NAME           67 (on_preset_clicked)
+    0583  LOAD_NAME            26 (WallpaperController)
+    0585  LOAD_ATTR            63 (preset_list)
+    0587  LOAD_ATTR            54 (itemDoubleClicked)
+    0589  LOAD_ATTR            55 (connect)
+    0591  LOAD_NAME            67 (on_preset_clicked)
+    0593  CALL_FUNCTION        1
+    0595  POP_TOP
+    0596  LOAD_NAME            62 (preset_layout)
+    0598  LOAD_ATTR            25 (addWidget)
+    0600  LOAD_NAME            26 (WallpaperController)
+    0602  LOAD_ATTR            63 (preset_list)
+    0604  CALL_FUNCTION        1
+    0606  POP_TOP
+    0607  LOAD_NAME            56 (create_modern_button)
+    0609  PUSH_CONST           23 ('LOAD THEME')
+    0611  PUSH_CONST           24 ('#27ae60')
+    0613  CALL_FUNCTION        2
+    0615  STORE_NAME           68 (btn_load)
+    0617  LOAD_NAME            68 (btn_load)
+    0619  LOAD_ATTR            58 (clicked)
+    0621  LOAD_ATTR            55 (connect)
+    0623  LOAD_NAME            67 (on_preset_clicked)
+    0625  CALL_FUNCTION        1
+    0627  POP_TOP
+    0628  LOAD_NAME            62 (preset_layout)
+    0630  LOAD_ATTR            25 (addWidget)
+    0632  LOAD_NAME            68 (btn_load)
+    0634  CALL_FUNCTION        1
+    0636  POP_TOP
+    0637  LOAD_NAME            60 (preset_group)
+    0639  LOAD_ATTR            59 (setLayout)
+    0641  LOAD_NAME            62 (preset_layout)
+    0643  CALL_FUNCTION        1
+    0645  POP_TOP
+    0646  LOAD_NAME            36 (scroll_layout)
+    0648  LOAD_ATTR            25 (addWidget)
+    0650  LOAD_NAME            60 (preset_group)
+    0652  CALL_FUNCTION        1
+    0654  POP_TOP
+    0655  LOAD_NAME            10 (QtWidgets)
+    0657  LOAD_ATTR            37 (QGroupBox)
+    0659  PUSH_CONST           25 ('ACTIONS')
+    0661  CALL_FUNCTION        1
+    0663  STORE_NAME           69 (actions_group)
+    0665  LOAD_NAME            69 (actions_group)
+    0667  LOAD_ATTR            28 (setStyleSheet)
+    0669  LOAD_NAME            38 (fx_group)
+    0671  LOAD_ATTR            61 (styleSheet)
+    0673  CALL_FUNCTION        0
+    0675  CALL_FUNCTION        1
+    0677  POP_TOP
+    0678  LOAD_NAME            10 (QtWidgets)
+    0680  LOAD_ATTR            70 (QHBoxLayout)
+    0682  CALL_FUNCTION        0
+    0684  STORE_NAME           71 (actions_layout)
+    0686  LOAD_NAME            71 (actions_layout)
+    0688  LOAD_ATTR            16 (setSpacing)
+    0690  PUSH_CONST           26 (5)
+    0692  CALL_FUNCTION        1
+    0694  POP_TOP
+    0695  PUSH_CONST           27 (())
+    0697  PUSH_CONST           28 (<Bytecode Object>)
+    0699  MAKE_FUNCTION        72 (toggle_bg)
+    0701  0
+    0702  STORE_NAME           72 (toggle_bg)
+    0704  PUSH_CONST           27 (())
+    0706  PUSH_CONST           29 (<Bytecode Object>)
+    0708  MAKE_FUNCTION        73 (reset_render)
+    0710  0
+    0711  STORE_NAME           73 (reset_render)
+    0713  LOAD_NAME            56 (create_modern_button)
+    0715  PUSH_CONST           30 ('TOGGLE BG')
+    0717  PUSH_CONST           31 ('#8e44ad')
+    0719  CALL_FUNCTION        2
+    0721  STORE_NAME           74 (btn_toggle)
+    0723  LOAD_NAME            74 (btn_toggle)
+    0725  LOAD_ATTR            58 (clicked)
+    0727  LOAD_ATTR            55 (connect)
+    0729  LOAD_NAME            72 (toggle_bg)
+    0731  CALL_FUNCTION        1
+    0733  POP_TOP
+    0734  LOAD_NAME            71 (actions_layout)
+    0736  LOAD_ATTR            25 (addWidget)
+    0738  LOAD_NAME            74 (btn_toggle)
+    0740  CALL_FUNCTION        1
+    0742  POP_TOP
+    0743  LOAD_NAME            56 (create_modern_button)
+    0745  PUSH_CONST           32 ('RESET')
+    0747  PUSH_CONST           33 ('#e67e22')
+    0749  CALL_FUNCTION        2
+    0751  STORE_NAME           75 (btn_reset)
+    0753  LOAD_NAME            75 (btn_reset)
+    0755  LOAD_ATTR            58 (clicked)
+    0757  LOAD_ATTR            55 (connect)
+    0759  LOAD_NAME            73 (reset_render)
+    0761  CALL_FUNCTION        1
+    0763  POP_TOP
+    0764  LOAD_NAME            71 (actions_layout)
+    0766  LOAD_ATTR            25 (addWidget)
+    0768  LOAD_NAME            75 (btn_reset)
+    0770  CALL_FUNCTION        1
+    0772  POP_TOP
+    0773  LOAD_NAME            69 (actions_group)
+    0775  LOAD_ATTR            59 (setLayout)
+    0777  LOAD_NAME            71 (actions_layout)
+    0779  CALL_FUNCTION        1
+    0781  POP_TOP
+    0782  LOAD_NAME            36 (scroll_layout)
+    0784  LOAD_ATTR            25 (addWidget)
+    0786  LOAD_NAME            69 (actions_group)
+    0788  CALL_FUNCTION        1
+    0790  POP_TOP
+    0791  LOAD_NAME            30 (scroll)
+    0793  LOAD_ATTR            76 (setWidget)
+    0795  LOAD_NAME            35 (scroll_content)
+    0797  CALL_FUNCTION        1
+    0799  POP_TOP
+    0800  LOAD_NAME            15 (main_layout)
+    0802  LOAD_ATTR            25 (addWidget)
+    0804  LOAD_NAME            30 (scroll)
+    0806  CALL_FUNCTION        1
+    0808  POP_TOP
+    0809  LOAD_NAME            10 (QtWidgets)
+    0811  LOAD_ATTR            18 (QLabel)
+    0813  PUSH_CONST           34 ('temaune (Fast DSL Version)')
+    0815  CALL_FUNCTION        1
+    0817  STORE_NAME           77 (footer)
+    0819  LOAD_NAME            77 (footer)
+    0821  LOAD_ATTR            28 (setStyleSheet)
+    0823  PUSH_CONST           35 ('color: #7f8c8d; font-size: 10px;')
+    0825  CALL_FUNCTION        1
+    0827  POP_TOP
+    0828  LOAD_NAME            77 (footer)
+    0830  LOAD_ATTR            23 (setAlignment)
+    0832  LOAD_NAME            6 (Qt)
+    0834  LOAD_ATTR            24 (AlignCenter)
+    0836  CALL_FUNCTION        1
+    0838  POP_TOP
+    0839  LOAD_NAME            15 (main_layout)
+    0841  LOAD_ATTR            25 (addWidget)
+    0843  LOAD_NAME            77 (footer)
+    0845  CALL_FUNCTION        1
+    0847  POP_TOP
+    0848  PUSH_CONST           36 (None)
+    0850  RETURN_VALUE
+
+    --- Scope: Nested Func (const[18]) ---
+      0000  LOAD_NAME            0 (WallpaperController)
+      0002  LOAD_ATTR            1 (fx_list)
+      0004  LOAD_ATTR            2 (currentItem)
+      0006  CALL_FUNCTION        0
+      0008  STORE_NAME           3 (current)
+      0010  LOAD_NAME            3 (current)
+      0012  PUSH_CONST           0 (None)
+      0014  BINARY_OP            ==
+      0016  POP_JUMP_IF_FALSE    21
+      0018  PUSH_CONST           0 (None)
+      0020  RETURN_VALUE
+      0021  LOAD_NAME            3 (current)
+      0023  LOAD_ATTR            4 (text)
+      0025  CALL_FUNCTION        0
+      0027  STORE_NAME           5 (effect_name)
+      0029  LOAD_NAME            0 (WallpaperController)
+      0031  LOAD_ATTR            6 (client)
+      0033  LOAD_ATTR            7 (send)
+      0035  PUSH_CONST           1 ('WALLPAPER.*')
+      0037  PUSH_CONST           2 ('cmd')
+      0039  PUSH_CONST           3 ('switch_effect')
+      0041  PUSH_CONST           4 ('name')
+      0043  LOAD_NAME            5 (effect_name)
+      0045  BUILD_MAP            2
+      0047  CALL_FUNCTION        2
+      0049  POP_TOP
+      0050  LOAD_NAME            8 (print)
+      0052  PUSH_CONST           5 ('Sent: switch_effect -> ')
+      0054  LOAD_NAME            5 (effect_name)
+      0056  BINARY_OP            +
+      0058  CALL_FUNCTION        1
+      0060  POP_TOP
+      0061  PUSH_CONST           0 (None)
+      0063  RETURN_VALUE
+
+    --- Scope: Nested Func (const[22]) ---
+      0000  LOAD_NAME            0 (WallpaperController)
+      0002  LOAD_ATTR            1 (preset_list)
+      0004  LOAD_ATTR            2 (currentItem)
+      0006  CALL_FUNCTION        0
+      0008  STORE_NAME           3 (current)
+      0010  LOAD_NAME            3 (current)
+      0012  PUSH_CONST           0 (None)
+      0014  BINARY_OP            ==
+      0016  POP_JUMP_IF_FALSE    21
+      0018  PUSH_CONST           0 (None)
+      0020  RETURN_VALUE
+      0021  LOAD_NAME            3 (current)
+      0023  LOAD_ATTR            4 (text)
+      0025  CALL_FUNCTION        0
+      0027  STORE_NAME           5 (preset_name)
+      0029  LOAD_NAME            0 (WallpaperController)
+      0031  LOAD_ATTR            6 (client)
+      0033  LOAD_ATTR            7 (send)
+      0035  PUSH_CONST           1 ('WALLPAPER.*')
+      0037  PUSH_CONST           2 ('cmd')
+      0039  PUSH_CONST           3 ('load_preset')
+      0041  PUSH_CONST           4 ('name')
+      0043  LOAD_NAME            5 (preset_name)
+      0045  BUILD_MAP            2
+      0047  CALL_FUNCTION        2
+      0049  POP_TOP
+      0050  LOAD_NAME            8 (print)
+      0052  PUSH_CONST           5 ('Sent: load_preset -> ')
+      0054  LOAD_NAME            5 (preset_name)
+      0056  BINARY_OP            +
+      0058  CALL_FUNCTION        1
+      0060  POP_TOP
+      0061  PUSH_CONST           0 (None)
+      0063  RETURN_VALUE
+
+    --- Scope: Nested Func (const[28]) ---
+      0000  LOAD_NAME            0 (WallpaperController)
+      0002  LOAD_ATTR            1 (_bg_state)
+      0004  UNARY_NOT
+      0005  LOAD_NAME            0 (WallpaperController)
+      0007  STORE_ATTR           1 (_bg_state)
+      0009  LOAD_NAME            0 (WallpaperController)
+      0011  LOAD_ATTR            2 (client)
+      0013  LOAD_ATTR            3 (send)
+      0015  PUSH_CONST           0 ('WALLPAPER.*')
+      0017  PUSH_CONST           1 ('cmd')
+      0019  PUSH_CONST           2 ('set_show_background')
+      0021  PUSH_CONST           3 ('show')
+      0023  LOAD_NAME            0 (WallpaperController)
+      0025  LOAD_ATTR            1 (_bg_state)
+      0027  BUILD_MAP            2
+      0029  CALL_FUNCTION        2
+      0031  POP_TOP
+      0032  LOAD_NAME            4 (print)
+      0034  PUSH_CONST           4 ('Sent: set_show_background -> ')
+      0036  LOAD_NAME            5 (str)
+      0038  LOAD_NAME            0 (WallpaperController)
+      0040  LOAD_ATTR            1 (_bg_state)
+      0042  CALL_FUNCTION        1
+      0044  BINARY_OP            +
+      0046  CALL_FUNCTION        1
+      0048  POP_TOP
+      0049  PUSH_CONST           5 (None)
+      0051  RETURN_VALUE
+
+    --- Scope: Nested Func (const[29]) ---
+      0000  LOAD_NAME            0 (WallpaperController)
+      0002  LOAD_ATTR            1 (client)
+      0004  LOAD_ATTR            2 (send)
+      0006  PUSH_CONST           0 ('WALLPAPER.*')
+      0008  PUSH_CONST           1 ('cmd')
+      0010  PUSH_CONST           2 ('restart_render')
+      0012  BUILD_MAP            1
+      0014  CALL_FUNCTION        2
+      0016  POP_TOP
+      0017  LOAD_NAME            3 (print)
+      0019  PUSH_CONST           3 ('Sent: restart_render')
+      0021  CALL_FUNCTION        1
+      0023  POP_TOP
+      0024  PUSH_CONST           4 (None)
+      0026  RETURN_VALUE
+
+  --- Scope: Nested Func (const[24]) ---
+    0000  LOAD_NAME            0 (WallpaperController)
+    0002  LOAD_ATTR            1 (client)
+    0004  LOAD_NAME            0 (WallpaperController)
+    0006  LOAD_ATTR            1 (client)
+    0008  LOAD_ATTR            2 (connected)
+    0010  POP_JUMP_IF_FALSE    36
+    0012  LOAD_NAME            0 (WallpaperController)
+    0014  LOAD_ATTR            3 (status_label)
+    0016  LOAD_ATTR            4 (setText)
+    0018  PUSH_CONST           0 ('Status: Connected to Server')
+    0020  CALL_FUNCTION        1
+    0022  POP_TOP
+    0023  LOAD_NAME            0 (WallpaperController)
+    0025  LOAD_ATTR            3 (status_label)
+    0027  LOAD_ATTR            5 (setStyleSheet)
+    0029  PUSH_CONST           1 ('color: #2ecc71; font-weight: bold;')
+    0031  CALL_FUNCTION        1
+    0033  POP_TOP
+    0034  JUMP_ABSOLUTE        58
+    0036  LOAD_NAME            0 (WallpaperController)
+    0038  LOAD_ATTR            3 (status_label)
+    0040  LOAD_ATTR            4 (setText)
+    0042  PUSH_CONST           2 ('Status: Disconnected / No Server')
+    0044  CALL_FUNCTION        1
+    0046  POP_TOP
+    0047  LOAD_NAME            0 (WallpaperController)
+    0049  LOAD_ATTR            3 (status_label)
+    0051  LOAD_ATTR            5 (setStyleSheet)
+    0053  PUSH_CONST           3 ('color: #e74c3c; font-weight: bold;')
+    0055  CALL_FUNCTION        1
+    0057  POP_TOP
+    0058  PUSH_CONST           4 (None)
+    0060  RETURN_VALUE
+
+  --- Scope: Nested Func (const[25]) ---
+    0000  LOAD_NAME            0 (QtWidgets)
+    0002  LOAD_ATTR            1 (QApplication)
+    0004  LOAD_NAME            2 (sys)
+    0006  LOAD_ATTR            3 (argv)
+    0008  CALL_FUNCTION        1
+    0010  STORE_NAME           4 (app)
+    0012  LOAD_NAME            0 (QtWidgets)
+    0014  LOAD_ATTR            5 (QMainWindow)
+    0016  CALL_FUNCTION        0
+    0018  STORE_NAME           6 (win)
+    0020  LOAD_NAME            6 (win)
+    0022  LOAD_ATTR            7 (setWindowTitle)
+    0024  PUSH_CONST           0 ('HWE Control Center (Fast DSL)')
+    0026  CALL_FUNCTION        1
+    0028  POP_TOP
+    0029  LOAD_NAME            6 (win)
+    0031  LOAD_ATTR            8 (resize)
+    0033  PUSH_CONST           1 (320)
+    0035  PUSH_CONST           2 (550)
+    0037  CALL_FUNCTION        2
+    0039  POP_TOP
+    0040  LOAD_NAME            6 (win)
+    0042  LOAD_ATTR            9 (setMinimumSize)
+    0044  LOAD_NAME            10 (QSize)
+    0046  PUSH_CONST           3 (300)
+    0048  PUSH_CONST           4 (450)
+    0050  CALL_FUNCTION        2
+    0052  CALL_FUNCTION        1
+    0054  POP_TOP
+    0055  LOAD_NAME            6 (win)
+    0057  LOAD_NAME            11 (WallpaperController)
+    0059  STORE_ATTR           12 (window)
+    0061  LOAD_NAME            13 (UDPClient)
+    0063  PUSH_CONST           5 ('name')
+    0065  PUSH_CONST           6 ('ADMIN.GUI_Controller')
+    0067  BUILD_MAP            1
+    0069  CALL_FUNCTION_KW     0
+    0071  LOAD_NAME            11 (WallpaperController)
+    0073  STORE_ATTR           14 (client)
+    0075  LOAD_NAME            11 (WallpaperController)
+    0077  LOAD_ATTR            15 (init_ui)
+    0079  LOAD_NAME            6 (win)
+    0081  CALL_FUNCTION        1
+    0083  POP_TOP
+    0084  LOAD_NAME            16 (QTimer)
+    0086  CALL_FUNCTION        0
+    0088  STORE_NAME           17 (timer)
+    0090  LOAD_NAME            17 (timer)
+    0092  LOAD_ATTR            18 (timeout)
+    0094  LOAD_ATTR            19 (connect)
+    0096  LOAD_NAME            11 (WallpaperController)
+    0098  LOAD_ATTR            20 (update_status)
+    0100  CALL_FUNCTION        1
+    0102  POP_TOP
+    0103  LOAD_NAME            17 (timer)
+    0105  LOAD_ATTR            21 (start)
+    0107  PUSH_CONST           7 (1000)
+    0109  CALL_FUNCTION        1
+    0111  POP_TOP
+    0112  PUSH_CONST           8 (('event',))
+    0114  PUSH_CONST           9 (<Bytecode Object>)
+    0116  MAKE_FUNCTION        22 (on_close)
+    0118  1
+    0119  STORE_NAME           22 (on_close)
+    0121  LOAD_NAME            22 (on_close)
+    0123  LOAD_NAME            6 (win)
+    0125  STORE_ATTR           23 (closeEvent)
+    0127  LOAD_NAME            6 (win)
+    0129  LOAD_ATTR            24 (show)
+    0131  CALL_FUNCTION        0
+    0133  POP_TOP
+    0134  LOAD_NAME            2 (sys)
+    0136  LOAD_ATTR            25 (exit)
+    0138  LOAD_NAME            4 (app)
+    0140  LOAD_ATTR            26 (exec)
+    0142  CALL_FUNCTION        0
+    0144  CALL_FUNCTION        1
+    0146  POP_TOP
+    0147  PUSH_CONST           10 (None)
+    0149  RETURN_VALUE
+
+    --- Scope: Nested Func (const[9]) ---
+      0000  PUSH_CONST           0 (False)
+      0002  LOAD_NAME            0 (WallpaperController)
+      0004  LOAD_ATTR            1 (client)
+      0006  STORE_ATTR           2 (running)
+      0008  LOAD_NAME            3 (event)
+      0010  LOAD_ATTR            4 (accept)
+      0012  CALL_FUNCTION        0
+      0014  POP_TOP
+      0015  PUSH_CONST           1 (None)
+      0017  RETURN_VALUE

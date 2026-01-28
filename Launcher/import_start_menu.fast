@@ -1,0 +1,80 @@
+# Скрипт для імпорту програм з меню "Пуск" Windows
+# Скрипт для імпорту програм з меню "Пуск" Windows
+log("Починаю імпорт програм з меню Пуск...")
+
+pyimport os
+pyimport win32com.client as win32
+pyimport pythoncom
+
+def get_shortcut_target(path):
+    try:
+        pythoncom.CoInitialize()
+        shell = win32.Dispatch("WScript.Shell")
+        shortcut = shell.CreateShortCut(path)
+        return shortcut.TargetPath
+    except Exception as e:
+        log("Помилка читання ярлика " + path + ": " + str(e))
+        return null
+
+def scan_directory(dir_path):
+    if not dir_path or not exists(dir_path):
+        log("Директорія не існує: " + str(dir_path))
+        return 0
+    
+    count = 0
+    try:
+        items = ls(dir_path)
+        log("Знайдено " + str(len(items)) + " елементів у " + dir_path)
+    except:
+        log("Помилка читання директорії: " + dir_path)
+        return 0
+    
+    for item in items:
+        full_path = os.path.join(dir_path, item)
+        
+        if os.path.isdir(full_path):
+            count = count + scan_directory(full_path)
+        elif item.lower().endswith(".lnk"):
+            target = get_shortcut_target(full_path)
+            
+            if target:
+                log("Ярлик: " + item + " -> " + target)
+                if exists(target):
+                    if target.lower().endswith(".exe"):
+                        name = item[:-4] # Видаляємо .lnk
+                        
+                        # Додаємо програму в лаунчер
+                        Launcher.add(name, target, "🚀", "#34495e", "", "", false, false, false)
+                        count = count + 1
+                    else:
+                        log("Пропущено (не .exe): " + target)
+                else:
+                    log("Ціль ярлика не існує: " + target)
+            else:
+                log("Не вдалося прочитати ярлик: " + item)
+    
+    return count
+
+# Шляхи до меню Пуск
+appdata = os.environ.get("APPDATA")
+progdata = os.environ.get("ProgramData")
+
+if appdata:
+    user_start = os.path.join(appdata, "Microsoft\\Windows\\Start Menu\\Programs")
+    log("Сканую користувацьке меню: " + user_start)
+    user_count = scan_directory(user_start)
+else:
+    user_count = 0
+    log("Попередження: APPDATA не знайдено")
+
+if progdata:
+    common_start = os.path.join(progdata, "Microsoft\\Windows\\Start Menu\\Programs")
+    log("Сканую загальне меню: " + common_start)
+    common_count = scan_directory(common_start)
+else:
+    common_count = 0
+    log("Попередження: ProgramData не знайдено")
+
+total = user_count + common_count
+log("Імпорт завершено! Додано програм: " + str(total))
+Launcher.notify("Імпорт", "Успішно додано " + str(total) + " програм з меню Пуск")

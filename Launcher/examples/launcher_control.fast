@@ -1,0 +1,42 @@
+def main():
+    print("=== Launcher Control Test ===")
+    
+    programs = get_programs()
+    print("Available programs:", programs)
+    
+    if len(programs) > 0:
+        first_app = programs[0]
+        print("Checking status of:", first_app)
+        s = status(first_app)
+        print("Status:", s)
+        
+        notify("Fast Control", "Launching " + first_app + " in 2 seconds...")
+        sleep(2)
+        
+        print("Changing theme to light...")
+        set_theme("light")
+        sleep(1)
+        print("Changing theme back to dark...")
+        set_theme("dark")
+        
+        print("Starting program...")
+        run(first_app)
+        
+        sleep(1)
+        print("New status:", status(first_app))
+        
+        notify("Fast Control", first_app + " started! Closing launcher in 3 seconds...")
+        sleep(3)
+        
+        print("Hiding launcher...")
+        hide()
+        
+        sleep(2)
+        print("Showing launcher...")
+        show()
+        
+        notify("Fast Control", "Test complete!")
+    else:
+        print("No programs found in launcher to test.")
+
+main()

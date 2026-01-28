@@ -1,0 +1,215 @@
+# Standard Library for Fast DSL
+
+pyimport math as py_math
+pyimport os
+pyimport sys as py_sys
+pyimport time
+pyimport json as py_json
+pyimport subprocess
+pyimport shutil
+
+namespace Math:
+    pi = 3.141592653589793
+    e = 2.718281828459045
+    
+    def sin(x): return py_math.sin(x)
+    def cos(x): return py_math.cos(x)
+    def tan(x): return py_math.tan(x)
+    def sqrt(x): return py_math.sqrt(x)
+    def floor(x): return py_math.floor(x)
+    def ceil(x): return py_math.ceil(x)
+    def round(x):
+        pyimport builtins
+        return builtins.round(x)
+    def abs(x):
+        if x < 0: return -x
+        return x
+    def max(a, b):
+        if a > b: return a
+        return b
+    def min(a, b):
+        if a < b: return a
+        return b
+    def pow(a, b): return a ** b
+
+namespace System:
+    def platform(): return platform
+    def exit(): py_sys.exit(0)
+    def get_env(name): return os.environ.get(name)
+    def sleep(ms): time.sleep(ms / 1000)
+    def args(): return argv
+    def cwd(): return cwd()
+    
+    namespace IO:
+        def read_file(path):
+            pyimport builtins
+            f = builtins.open(path, "r", encoding="utf-8")
+            content = f.read()
+            f.close()
+            return content
+            
+        def write_file(path, content):
+            pyimport builtins
+            f = builtins.open(path, "w", encoding="utf-8")
+            f.write(content)
+            f.close()
+
+        def append_file(path, content):
+            pyimport builtins
+            f = builtins.open(path, "a", encoding="utf-8")
+            f.write(content)
+            f.close()
+
+        def exists(path): return os.path.exists(path)
+        def is_file(path): return os.path.isfile(path)
+        def is_dir(path): return os.path.isdir(path)
+        def delete(path):
+            if os.path.isdir(path):
+                shutil.rmtree(path)
+            else:
+                os.remove(path)
+        
+        def list_dir(path): return os.listdir(path)
+        def mkdir(path):
+            if exists(path):
+                return null
+            return os.makedirs(path)
+        
+        def join(a, b): return os.path.join(a, b)
+        def base_name(path): return os.path.basename(path)
+        def dir_name(path): return os.path.dirname(path)
+        def ext(path): return os.path.splitext(path)[1]
+
+    namespace JSON:
+        def parse(s): return py_json.loads(s)
+        def stringify(obj, indent): 
+            if indent == null:
+                return py_json.dumps(obj)
+            return py_json.dumps(obj, indent=indent)
+
+    namespace Process:
+        def run(cmd):
+            # Повертає [exit_code, stdout, stderr]
+            pyimport subprocess as sp
+            res = sp.run(cmd, shell=true, capture_output=true, text=true)
+            return [res.returncode, res.stdout, res.stderr]
+        
+        def start(cmd):
+            # Запускає процес у фоні
+            pyimport subprocess as sp
+            return sp.Popen(cmd, shell=true)
+        
+        def list():
+            pyimport psutil
+            res = []
+            for proc in psutil.process_iter(["pid", "name"]):
+                res.append([proc.info["pid"], proc.info["name"]])
+            return res
+            
+        def find(name):
+            pyimport psutil
+            res = []
+            for proc in psutil.process_iter(["pid", "name"]):
+                if name in proc.info["name"]:
+                    res.append([proc.info["pid"], proc.info["name"]])
+            return res
+            
+        def kill(pid):
+            pyimport psutil
+            proc = psutil.Process(pid)
+            proc.kill()
+
+namespace Utils:
+    def map(func, items):
+        res = []
+        for i in items:
+            res.append(func(i))
+        return res
+        
+    def filter(func, items):
+        res = []
+        for i in items:
+            if func(i):
+                res.append(i)
+        return res
+
+    def find(func, items):
+        for i in items:
+            if func(i):
+                return i
+        return None
+
+    def join(items, sep):
+        if len(items) == 0: return ""
+        res = str(items[0])
+        first = 1
+        for i in items:
+            if first:
+                first = 0
+            else:
+                res = res + sep + str(i)
+        return res
+
+    def range(start, end):
+        res = []
+        i = start
+        while i < end:
+            res.append(i)
+            i = i + 1
+        return res
+
+    def reverse(items):
+        res = []
+        i = len(items) - 1
+        while i >= 0:
+            res.append(items[i])
+            i = i - 1
+        return res
+
+    def contains(items, item):
+        for i in items:
+            if i == item: return true
+        return false
+
+namespace String:
+    def upper(s): return s.upper()
+    def lower(s): return s.lower()
+    def split(s, sep): return s.split(sep)
+    def replace(s, old, new): return s.replace(old, new)
+    def strip(s): return s.strip()
+    def starts_with(s, prefix): return s.startswith(prefix)
+    def ends_with(s, suffix): return s.endswith(suffix)
+    def capitalize(s): return s.capitalize()
+    def is_digit(s): return s.isdigit()
+
+# Короткі аліаси для часто вживаних функцій
+
+def print(msg): 
+    pyimport builtins
+    return builtins.print(msg)
+
+def input(promt): 
+    pyimport builtins
+    return builtins.input(promt)
+
+def now(): return time.time()
+
+def log(msg):
+    pyimport builtins
+    s_msg = str(msg)
+    if s_msg == "":
+        builtins.print("[LOG]")
+        return None
+    
+    # Якщо є переноси рядків, префіксуємо кожен
+    lines = s_msg.split("\n")
+    for line in lines:
+        if line == "":
+            builtins.print("[LOG]")
+        else:
+            builtins.print("[LOG] " + line)
+
+def line():
+    log("========================================")
+
+def delay(ms): System.sleep(ms)

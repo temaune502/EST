@@ -1,0 +1,27 @@
+import win_gui
+import win_sys
+
+def main():
+    log("Checking Windows system info...")
+    
+    is_admin = win_sys.is_admin()
+    log("Is Admin:", is_admin)
+    
+    uptime = win_sys.get_uptime()
+    log("System Uptime (seconds):", uptime)
+    
+    screen = win_sys.get_screen_size()
+    log("Screen resolution:", screen["width"], "x", screen["height"])
+    
+    log("Opening a test message box...")
+    win_gui.show_info("Fast DSL", "Привіт! Це тест глибокої інтеграції з Windows.")
+    
+    if win_gui.ask_yes_no("Питання", "Бажаєте відкрити налаштування дисплею?"):
+        log("Opening settings...")
+        win_gui.open_settings("display")
+    else:
+        log("User declined settings.")
+
+    log("Windows library test complete.")
+
+main()

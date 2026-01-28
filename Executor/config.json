@@ -1,0 +1,20 @@
+{
+    "apps": [
+        {
+            "name": "Блокнот",
+            "path": "notepad.exe",
+            "args": [],
+            "cwd": ".",
+            "order": 1,
+            "hidden": true
+        },
+        {
+            "name": "Відносний шлях (Створення файлу)",
+            "path": "cmd.exe",
+            "args": ["/c", "echo Relative path test > relative_test.txt"],
+            "cwd": "./logs",
+            "order": 2,
+            "hidden": true
+        }
+    ]
+}

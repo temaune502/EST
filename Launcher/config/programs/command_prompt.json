@@ -1,0 +1,16 @@
+{
+    "name": "Command Prompt",
+    "path": "C:\\Windows\\system32\\cmd.exe",
+    "workdir": "%HOMEDRIVE%%HOMEPATH%",
+    "args": "",
+    "icon": "icons\\command_prompt.png",
+    "color": "#202321",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 0,
+    "pos": [
+        10,
+        10
+    ]
+}

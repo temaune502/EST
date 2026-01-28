@@ -1,0 +1,11 @@
+import std
+import win_sys
+import win_gui
+
+def main():
+    if win_gui.ask_yes_no("Очищення", "Ви впевнені, що хочете очистити кошик?"):
+        win_sys.empty_recycle_bin()
+        win_gui.show_info("Успіх", "Кошик очищено!")
+        std.log("Кошик було очищено користувачем.")
+
+main()

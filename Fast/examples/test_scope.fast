@@ -1,0 +1,19 @@
+x = 10
+
+def set_global():
+    global x
+    x = 20
+    print("Inside set_global, x =", x)
+
+def check_closure():
+    y = 100
+    def inner():
+        print("Closure access y =", y)
+    return inner
+
+print("Initial x =", x)
+set_global()
+print("After set_global, x =", x)
+
+func = check_closure()
+func()

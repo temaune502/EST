@@ -1,0 +1,25 @@
+def main():
+    # Імпорт стандартного модуля
+    math = import_module("math")
+    print("Math Pi:", math.pi)
+    print("Sin(pi/2):", math.sin(math.pi / 2))
+
+    # Імпорт модуля datetime та створення екземпляра класу
+    dt_mod = import_module("datetime")
+    now_dt = dt_mod.datetime.now()
+    print("Current Datetime:", now_dt)
+    print("Year:", now_dt.year)
+
+    # Робота зі стороннім об'єктом (наприклад, список як об'єкт)
+    items = [3, 1, 4, 1, 5]
+    # У Python методи списку викликаються як звичайно
+    # Але оскільки наша VM підтримує LOAD_ATTR, ми можемо робити так:
+    # items.sort() - це LOAD_NAME(items) -> LOAD_ATTR(sort) -> CALL_FUNCTION(0)
+    items.sort()
+    print("Sorted items:", items)
+
+    # Перевірка роботи з модулем os через import_module
+    os_mod = import_module("os")
+    print("OS Login:", os_mod.getlogin())
+
+main()

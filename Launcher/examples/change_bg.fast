@@ -1,0 +1,27 @@
+# Скрипт для зміни фонового зображення лаунчера
+import std
+
+def main():
+    std.log("Скрипт зміни фону активовано")
+    
+    # Ви можете вказати абсолютний шлях до картинки
+    # Або відносний (відносно кореня лаунчера)
+    # Наприклад: "C:/Users/Public/Pictures/Sample Pictures/koala.jpg"
+    
+    path = std.input("Введіть повний шлях до зображення: ")
+    
+    if path == "":
+        std.log("Шлях не вказано. Спробуємо стандартний колір.")
+        std.Launcher.set_bg_color("#2c3e50")
+    else:
+        std.log("Спроба встановити фон: " + path)
+        success = std.Launcher.set_bg_image(path)
+        
+        if success:
+            std.log("Фон успішно змінено!")
+            std.Launcher.notify("Зміна фону", "Нове зображення встановлено")
+        else:
+            std.log("Помилка при зміні фону.")
+            std.Launcher.notify("Помилка", "Не вдалося завантажити зображення")
+
+main()

@@ -1,0 +1,27 @@
+{
+  "effect": "matrix_text",
+  "fps": 32,
+  "render_mode": "live",
+  "frame_count": 90,
+  "scale_factor": 0.4,
+  "scaling_quality": "smooth",
+  "matrix_text": {
+    "columns_step": 18,
+    "font_size": 16,
+    "font_family": "Consolas",
+    "bold": false,
+    "trail_length": 16,
+    "speed_min": 120,
+    "speed_max": 260,
+    "head_color": "#40a0ff",
+    "trail_color": "#2080ff",
+    "background_dim_alpha": 26,
+    "glyphs": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "glyph_change_rate": 28
+  },
+  "occlusion": {
+    "check_work_area": true,
+    "tolerance": 4,
+    "pause_on_occlude": true
+  }
+}

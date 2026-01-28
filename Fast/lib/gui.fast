@@ -1,0 +1,54 @@
+# Модуль GUI.fast — обгортка над tkinter для створення інтерфейсів у Fast DSL
+import std
+
+pyimport tkinter as tk
+pyimport tkinter.messagebox as messagebox
+
+namespace GUI:
+    # --- Створення вікна ---
+    def create_window(title, width, height):
+        root = tk.Tk()
+        root.title(str(title))
+        root.geometry(str(width) + "x" + str(height))
+        return root
+
+    # --- Додавання віджетів ---
+    def add_label(parent, text):
+        label = tk.Label(parent, text=str(text))
+        label.pack(pady=5)
+        return label
+
+    def add_button(parent, text, callback):
+        # tkinter потребує функцію без аргументів для command
+        button = tk.Button(parent, text=str(text), command=callback)
+        button.pack(pady=5)
+        return button
+
+    def add_input(parent):
+        entry = tk.Entry(parent)
+        entry.pack(pady=5)
+        return entry
+
+    # --- Робота з даними віджетів ---
+    def get_value(widget):
+        # Для Entry використовується .get()
+        return widget.get()
+
+    def set_text(widget, text):
+        # Для Label/Button використовується конфігурація
+        widget.config(text=str(text))
+
+    # --- Діалоги ---
+    def info(title, message):
+        messagebox.showinfo(str(title), str(message))
+
+    def error(title, message):
+        messagebox.showerror(str(title), str(message))
+
+    # --- Запуск циклу подій ---
+    def run(root):
+        root.mainloop()
+
+    # --- Закриття ---
+    def close(root):
+        root.destroy()

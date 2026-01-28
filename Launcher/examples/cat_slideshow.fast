@@ -1,0 +1,38 @@
+# Слайдшоу з котами
+# Цей скрипт автоматично змінює фон лаунчера на картинки з папки 'cat'
+import std
+
+def main():
+    log("Запуск слайдшоу з котами...")
+    
+    cat_dir = "cat"
+    if not exists(cat_dir):
+        log("Помилка: Папка 'cat' не знайдена!")
+        return
+        
+    # Отримуємо список файлів
+    files = ls(cat_dir)
+    images = []
+    
+    # Фільтруємо лише картинки
+    for f in files:
+        # У Fast DSL поки немає endswith, тому перевіряємо через зрізи або просто список розширень
+        # Але ми можемо використовувати os.path якщо потрібно через pyimport
+        # Для простоти просто додамо всі файли, QPixmap сам розбереться
+        images.append(cat_dir + "/" + f)
+        
+    if len(images) == 0:
+        log("У папці 'cat' немає файлів!")
+        return
+        
+    log("Знайдено " + str(len(images)) + " зображень")
+    
+    while true:
+        for img_path in images:
+            log("Встановлення фону: " + img_path)
+            Launcher.set_bg_image(img_path)
+            
+            # Чекаємо 5 секунд перед наступною зміною
+            sleep(5)
+            
+main()

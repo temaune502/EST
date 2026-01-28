@@ -1,0 +1,16 @@
+{
+    "name": "Antigravity",
+    "path": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe",
+    "workdir": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Antigravity",
+    "args": "",
+    "icon": "icons\\antigravity.png",
+    "color": "#1a1b1d",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 0,
+    "pos": [
+        400,
+        530
+    ]
+}

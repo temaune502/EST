@@ -1,0 +1,17 @@
+import std
+import win_gui
+
+std.log("Hotkey triggered! Running message.fast")
+std.log("Argv count: " + str(len(argv)))
+std.log("Argv content: " + str(argv))
+
+# Перевіряємо чи є аргументи
+# argv - це вбудований список аргументів у Fast DSL
+if len(argv) >= 2:
+    win_gui.show_info(str(argv[0]), str(argv[1]))
+elif len(argv) == 1:
+    win_gui.show_info("Fast Hotkey", str(argv[0]))
+else:
+    win_gui.show_info("Fast Hotkey", "Привіт! Цей скрипт запущено через глобальний хоткей без аргументів. Argv: " + str(argv))
+
+return 1

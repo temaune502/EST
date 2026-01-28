@@ -1,0 +1,16 @@
+{
+    "name": "Paint",
+    "path": "C:\\Windows\\system32\\mspaint.exe",
+    "workdir": "C:\\Windows\\system32",
+    "args": "",
+    "icon": "icons\\paint.png",
+    "color": "#ad5edb",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 1,
+    "pos": [
+        140,
+        10
+    ]
+}

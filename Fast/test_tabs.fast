@@ -1,0 +1,7 @@
+def test_tabs():
+	i = 0
+	while i < 3:
+		log("Tab step: " + str(i))
+		i = i + 1
+
+test_tabs()

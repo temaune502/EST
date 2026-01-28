@@ -1,0 +1,46 @@
+# Демонстрація FastHK — заміна AutoHotkey на Fast DSL
+import std
+import ahk
+import hotkey_tools
+
+def on_caps_lock_press():
+    # AHK: CapsLock::
+    # Отримуємо заголовок вікна
+    title = hotkey_tools.Win.get_active_title()
+    std.log("Ви натиснули CapsLock! Активне вікно: " + title)
+    
+    # Виводимо системне сповіщення
+    hotkey_tools.Tools.notify("FastHK", "Робота з вікном: " + title)
+
+def open_google():
+    # AHK: ^!g::Run https://google.com
+    std.log("Відкриваю Google...")
+    hotkey_tools.Web.open("https://google.com")
+
+def main():
+    std.log("--- FastHK завантажено ---")
+    
+    # 1. Реєструємо хоткеї (аналог AHK скрипта)
+    ahk.hotkey("caps lock", on_caps_lock_press)
+    ahk.hotkey("ctrl+alt+g", open_google)
+    
+    # 2. Робота з вікнами (аналог WinMove, WinActivate)
+    std.log("Список вікон (перші 5):")
+    wins = ahk.Win.list()
+    for i in range(5):
+        if i < len(wins):
+            std.log("- " + str(wins[i]))
+    
+    # 3. Аналог ImageSearch
+    std.log("Пошук іконки на екрані...")
+    # pos = ahk.System.image_search("icon.png", 0.9)
+    # if pos: std.log("Знайдено в: " + str(pos))
+    
+    std.log("Скрипт працює в фоні. Натисніть CapsLock або Ctrl+Alt+G.")
+    std.log("Натисніть Ctrl+C в консолі для виходу.")
+    
+    # Тримаємо скрипт запущеним
+    while true:
+        std.sleep(1000)
+
+main()

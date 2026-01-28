@@ -1,0 +1,103 @@
+# Модуль AHK.fast — повна заміна AutoHotkey для Fast DSL
+import std
+import control
+import hotkey_tools
+
+pyimport ctypes
+pyimport time
+pyimport pyautogui
+pyimport pygetwindow as gw
+
+namespace AHK:
+    # --- Робота з вікнами (WinTitle, WinWait, etc) ---
+    namespace Win:
+        # Отримати список усіх відкритих вікон
+        def list():
+            titles = []
+            for win in gw.getAllWindows():
+                if win.title != "":
+                    titles.append(win.title)
+            return titles
+
+        # Активувати вікно за заголовком (частковим)
+        def activate(title):
+            try:
+                win = gw.getWindowsWithTitle(title)[0]
+                win.activate()
+                return true
+            except:
+                return false
+
+        # Перевірити чи вікно існує
+        def exists(title):
+            wins = gw.getWindowsWithTitle(title)
+            return len(wins) > 0
+
+        # Закрити вікно за заголовком
+        def close(title):
+            try:
+                win = gw.getWindowsWithTitle(title)[0]
+                win.close()
+                return true
+            except:
+                return false
+
+        # Змінити розмір та положення (WinMove)
+        def move(title, x, y, w, h):
+            try:
+                win = gw.getWindowsWithTitle(title)[0]
+                win.moveTo(x, y)
+                win.resizeTo(w, h)
+                return true
+            except:
+                return false
+
+    # --- Просунутий ввід (Send, Click, MouseMove) ---
+    namespace Input:
+        # Емуляція натискання комбінації клавіш (AHK: Send ^c)
+        def send(keys):
+            # keys може бути "ctrl+c", "alt+f4" тощо
+            pyautogui.hotkey(keys.split("+"))
+
+        # Плавний рух миші (AHK: MouseMove)
+        def mouse_move(x, y, speed):
+            # speed: 0 - миттєво, > 0 - плавно
+            pyautogui.moveTo(x, y, duration=speed)
+
+        # Перетягування (AHK: MouseClickDrag)
+        def drag(x1, y1, x2, y2, button):
+            pyautogui.moveTo(x1, y1)
+            pyautogui.dragTo(x2, y2, button=button)
+
+    # --- Скриптові утиліти (Sleep, MsgBox, ToolTip) ---
+    namespace Gui:
+        # Вивід підказки біля курсору (AHK: ToolTip)
+        def tooltip(text, duration):
+            # В Fast DSL реалізуємо через MessageBox або лог, 
+            # але для справжнього ToolTip можна використати pyautogui.alert або власний GUI
+            std.log("TOOLTIP: " + str(text))
+            if duration > 0:
+                std.sleep(duration)
+
+    # --- Системні функції ---
+    namespace System:
+        # Отримати колір пікселя (AHK: PixelGetColor)
+        def get_pixel_color(x, y):
+            color = pyautogui.pixel(x, y)
+            return [color[0], color[1], color[2]] # RGB
+
+        # Пошук зображення на екрані (AHK: ImageSearch)
+        def image_search(image_path, confidence):
+            try:
+                pos = pyautogui.locateOnScreen(image_path, confidence=confidence)
+                if pos:
+                    return [pos.left, pos.top]
+                return null
+            except:
+                return null
+
+    # --- Хоткеї (AHK: ^j::) ---
+    def hotkey(key_combo, func):
+        # Використовує бібліотеку keyboard через control.fast
+        control.Keyboard.add_hotkey(key_combo, func)
+        std.log("Hotkey registered: " + key_combo)

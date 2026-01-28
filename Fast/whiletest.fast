@@ -1,0 +1,5 @@
+i: int = 0
+while True:
+    i: int = i + 1
+    log(i)
+log("Done")

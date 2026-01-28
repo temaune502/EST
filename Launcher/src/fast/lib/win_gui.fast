@@ -1,0 +1,58 @@
+pyimport ctypes
+pyimport os
+
+# Типи кнопок для MessageBox
+MB_OK = 0
+MB_OKCANCEL = 1
+MB_ABORTRETRYIGNORE = 2
+MB_YESNOCANCEL = 3
+MB_YESNO = 4
+MB_RETRYCANCEL = 5
+
+# Іконки
+ICON_ERROR = 16
+ICON_QUESTION = 32
+ICON_WARNING = 48
+ICON_INFO = 64
+
+def message_box(title, text, type):
+    # Виклик MessageBoxW (Unicode версія)
+    user32 = ctypes.windll.user32
+    return user32.MessageBoxW(0, str(text), str(title), int(type))
+
+def show_info(title, text):
+    return message_box(title, text, ICON_INFO | MB_OK)
+
+def show_warning(title, text):
+    return message_box(title, text, ICON_WARNING | MB_OK)
+
+def show_error(title, text):
+    return message_box(title, text, ICON_ERROR | MB_OK)
+
+def ask_yes_no(title, text):
+    # Повертає 6 для Yes, 7 для No
+    res = message_box(title, text, ICON_QUESTION | MB_YESNO)
+    return res == 6
+
+def open_settings(page):
+    # Відкриває меню налаштувань Windows
+    # Приклад: "display", "wifi", "apps", "personalization"
+    cmd = "start ms-settings:" + str(page)
+    return shell(cmd)
+
+def open_explorer(path):
+    # Відкриває провідник на вказаному шляху
+    if !path:
+        path = "."
+    cmd = "explorer " + str(path)
+    return shell(cmd)
+
+def run_dialog():
+    # Відкриває вікно "Run" (Виконати)
+    cmd = "powershell -command \"(New-Object -ComObject Shell.Application).FileRun()\""
+    return shell(cmd)
+
+def show_desktop():
+    # Згорнути всі вікна
+    cmd = "powershell -command \"(New-Object -ComObject Shell.Application).MinimizeAll()\""
+    return shell(cmd)

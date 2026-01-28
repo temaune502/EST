@@ -1,0 +1,28 @@
+# Тест багатопоточності у Fast DSL
+import std
+import thread
+
+def worker(name, count):
+    std.log("Потік " + name + " стартував")
+    i = 0
+    while i < count:
+        std.log("Потік " + name + ": " + str(i))
+        std.System.sleep(500)
+        i = i + 1
+    std.log("Потік " + name + " завершився")
+
+def main():
+    std.log("Головний потік: запуск воркерів...")
+    
+    t1 = thread.Thread.start(worker, ["A", 5])
+    t2 = thread.Thread.start(worker, ["B", 3])
+    
+    std.log("Потоки запущені (ID: " + str(t1) + ", " + str(t2) + ")")
+    
+    # Чекаємо завершення
+    thread.Thread.join(t1)
+    thread.Thread.join(t2)
+    
+    std.log("Головний потік: всі воркери завершені.")
+
+main()

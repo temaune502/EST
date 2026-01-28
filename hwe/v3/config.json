@@ -1,0 +1,10 @@
+{
+    "effect": "aurora",
+    "effects_playlist": [],
+    "playlist_interval": 30000,
+    "background": {
+        "type": "none",
+        "path": ""
+    },
+    "widgets": []
+}

@@ -1,0 +1,130 @@
+[2026-01-02 10:38:39] Помилка під час виконання scripts/message.fast: 'VM' object has no attribute 'set_global'
+[2026-01-02 10:45:55] Помилка під час виконання scripts/message.fast: invalid syntax (<unknown>, line 7)
+[2026-01-02 10:48:08] Помилка під час виконання scripts/message.fast: invalid syntax (<unknown>, line 8)
+[2026-01-02 10:50:02] Помилка під час виконання scripts/message.fast: cannot assign to function call here. Maybe you meant '==' instead of '='? (<unknown>, line 8)
+[2026-01-02 10:50:17] Помилка під час виконання scripts/message.fast: invalid syntax (<unknown>, line 8)
+[2026-01-02 10:51:10] Помилка під час виконання scripts/message.fast: Namespace 'std' has no attribute 'type'
+[2026-01-02 10:54:05] Помилка під час виконання scripts/message.fast: expected ':' (<unknown>, line 7)
+[2026-01-02 22:47:57] Помилка під час виконання scripts/walpaper/modern_gui.fastc: Please destroy the QApplication singleton before creating a new QApplication instance.
+[2026-01-02 22:48:05] Помилка під час виконання scripts/walpaper/modern_gui.fastc: Please destroy the QApplication singleton before creating a new QApplication instance.
+[2026-01-02 22:53:48] Помилка у зовнішньому скрипті scripts/walpaper/modern_gui.fast: Traceback (most recent call last):
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\cli.py", line 32, in run_script
+    runtime.run(source)
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 152, in run
+    return self.vm.run(bytecode)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 57, in __call__
+    return sub_vm.run(self.bytecode)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 57, in __call__
+    return sub_vm.run(self.bytecode)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 130, in run
+    raise VMError(f"Name '{name}' is not defined")
+vm.VMError: Name 'effects_exists' is not defined
+[2026-01-02 22:54:55] Помилка у зовнішньому скрипті scripts/walpaper/modern_gui.fast: Traceback (most recent call last):
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\cli.py", line 32, in run_script
+    runtime.run(source)
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 152, in run
+    return self.vm.run(bytecode)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 57, in __call__
+    return sub_vm.run(self.bytecode)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 57, in __call__
+    return sub_vm.run(self.bytecode)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 130, in run
+    raise VMError(f"Name '{name}' is not defined")
+vm.VMError: Name 'EffectRegistry' is not defined
+[2026-01-02 22:55:39] Помилка у зовнішньому скрипті scripts/walpaper/modern_gui.fast: Traceback (most recent call last):
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\cli.py", line 32, in run_script
+    runtime.run(source)
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 152, in run
+    return self.vm.run(bytecode)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 123, in _safe_import_module
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 119, in _safe_import_module
+    return importlib.import_module(module_name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'effects'
+[2026-01-02 23:00:25] Помилка у зовнішньому скрипті scripts/walpaper/modern_gui.fast: Traceback (most recent call last):
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\cli.py", line 32, in run_script
+    runtime.run(source)
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 152, in run
+    return self.vm.run(bytecode)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 123, in _safe_import_module
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 119, in _safe_import_module
+    return importlib.import_module(module_name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'effects'
+[2026-01-02 23:00:27] Помилка у зовнішньому скрипті scripts/walpaper/modern_gui.fast: Traceback (most recent call last):
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\cli.py", line 32, in run_script
+    runtime.run(source)
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 152, in run
+    return self.vm.run(bytecode)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 405, in run
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\vm.py", line 169, in run
+    result = func(*args)
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 123, in _safe_import_module
+    raise e
+  File "C:\Users\temaune\Desktop\EST\Hotkey\Fast\fast_runtime.py", line 119, in _safe_import_module
+    return importlib.import_module(module_name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'effects'

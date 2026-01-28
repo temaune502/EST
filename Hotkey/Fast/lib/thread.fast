@@ -1,0 +1,71 @@
+# Модуль для багатопоточності у Fast DSL
+import std
+
+pyimport threading
+pyimport time
+
+namespace Thread:
+    # Зберігаємо активні потоки
+    _threads = {}
+    _next_id = 1
+    _lock = threading.Lock()
+
+    # Запустити функцію у новому потоці
+    def start(func, args):
+        if args == null:
+            args = []
+        
+        # Створюємо обгортку для виклику функції
+        def thread_wrapper():
+            # На даний момент Fast DSL не підтримує *args у викликах, 
+            # тому використовуємо простіший спосіб для передачі до 3 аргументів
+            l = len(args)
+            if l == 0: func()
+            if l == 1: func(args[0])
+            if l == 2: func(args[0], args[1])
+            if l == 3: func(args[0], args[1], args[2])
+            if l > 3: std.log("Помилка: Thread.start підтримує до 3 аргументів")
+        
+        t = threading.Thread(target=thread_wrapper)
+        t.daemon = true # Потік завершиться при завершенні головної програми
+        t.start()
+        
+        _lock.acquire()
+        id = _next_id
+        _threads[id] = t
+        _next_id = _next_id + 1
+        _lock.release()
+        
+        return id
+
+    # Чекати завершення потоку
+    def join(id):
+        _lock.acquire()
+        t = _threads.get(id)
+        _lock.release()
+        
+        if t:
+            t.join()
+            return true
+        return false
+
+    # Перевірити чи потік живий
+    def is_alive(id):
+        _lock.acquire()
+        t = _threads.get(id)
+        _lock.release()
+        
+        if t:
+            return t.is_alive()
+        return false
+
+    # М'ютекс для синхронізації
+    namespace Sync:
+        def create_lock():
+            return threading.Lock()
+        
+        def acquire(lock):
+            lock.acquire()
+            
+        def release(lock):
+            lock.release()

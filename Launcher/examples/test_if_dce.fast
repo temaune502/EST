@@ -1,0 +1,7 @@
+if true:
+    print("True block")
+else:
+    print("False block")
+
+if false:
+    print("Should not see this")

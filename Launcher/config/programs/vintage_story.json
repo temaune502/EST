@@ -1,0 +1,15 @@
+{
+    "name": "Vintage Story",
+    "path": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Vintage Story\\Vintagestory.exe",
+    "icon": "icons\\vintage_story.png",
+    "color": "#3498db",
+    "args": "",
+    "workdir": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Vintage Story",
+    "is_script": false,
+    "background_worker": false,
+    "hidden": false,
+    "pos": [
+        530,
+        10
+    ]
+}

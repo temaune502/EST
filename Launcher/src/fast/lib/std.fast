@@ -1,0 +1,291 @@
+# Standard Library for Fast DSL
+
+pyimport math as py_math
+pyimport os
+pyimport sys as py_sys
+pyimport time
+pyimport json as py_json
+pyimport subprocess
+pyimport shutil
+
+# Alias for global functions to avoid name collision in namespaces
+_g_set_theme = set_theme
+_g_set_bg_color = set_bg_color
+_g_set_bg_image = set_bg_image
+_g_set_style = set_style
+_g_get_programs = get_programs
+_g_run = run
+_g_stop = stop
+_g_status = status
+_g_get_tile_info = get_tile_info
+_g_set_tile_info = set_tile_info
+_g_hide = hide
+_g_show = show
+_g_close = close
+_g_notify = notify
+_g_add_program = add_program
+_g_shared_set = shared_set
+_g_shared_get = shared_get
+_g_shared_keys = shared_keys
+_g_print = print
+_g_input = input
+_g_terminate = terminate
+_g_sleep = sleep
+_g_round = round
+_g_abs = abs
+_g_max = max
+_g_min = min
+_g_open = open
+
+namespace Math:
+    pi = 3.141592653589793
+    e = 2.718281828459045
+    
+    def sin(x): return py_math.sin(x)
+    def cos(x): return py_math.cos(x)
+    def tan(x): return py_math.tan(x)
+    def sqrt(x): return py_math.sqrt(x)
+    def floor(x): return py_math.floor(x)
+    def ceil(x): return py_math.ceil(x)
+    def round(x): return _g_round(x)
+    def abs(x): return _g_abs(x)
+    def max(a, b): return _g_max(a, b)
+    def min(a, b): return _g_min(a, b)
+    def pow(a, b): return a ** b
+
+namespace System:
+    def platform(): return platform
+    def exit(): _g_terminate(0)
+    def get_env(name): return os.environ.get(name)
+    def sleep(ms): _g_sleep(ms / 1000)
+    def args(): return argv
+    def cwd(): return cwd()
+    
+    namespace IO:
+        def read_file(path):
+            f = _g_open(path, "r", encoding="utf-8")
+            content = f.read()
+            f.close()
+            return content
+            
+        def write_file(path, content):
+            f = _g_open(path, "w", encoding="utf-8")
+            f.write(content)
+            f.close()
+
+        def append_file(path, content):
+            f = _g_open(path, "a", encoding="utf-8")
+            f.write(content)
+            f.close()
+
+        def exists(path): return os.path.exists(path)
+        def is_file(path): return os.path.isfile(path)
+        def is_dir(path): return os.path.isdir(path)
+        def delete(path):
+            if os.path.isdir(path):
+                shutil.rmtree(path)
+            else:
+                os.remove(path)
+        
+        def list_dir(path): return os.listdir(path)
+        def mkdir(path):
+            if exists(path):
+                return null
+            return os.makedirs(path)
+        
+        def join(a, b): return os.path.join(a, b)
+        def base_name(path): return os.path.basename(path)
+        def dir_name(path): return os.path.dirname(path)
+        def ext(path): return os.path.splitext(path)[1]
+
+    namespace JSON:
+        def parse(s): return py_json.loads(s)
+        def stringify(obj, indent): 
+            if indent == null:
+                return py_json.dumps(obj)
+            return py_json.dumps(obj, indent=indent)
+
+    namespace Process:
+        def run(cmd):
+            # Повертає [exit_code, stdout, stderr]
+            pyimport subprocess as sp
+            res = sp.run(cmd, shell=true, capture_output=true, text=true)
+            return [res.returncode, res.stdout, res.stderr]
+        
+        def start(cmd):
+            # Запускає процес у фоні
+            pyimport subprocess as sp
+            return sp.Popen(cmd, shell=true)
+        
+        def list():
+            pyimport psutil
+            res = []
+            for proc in psutil.process_iter(["pid", "name"]):
+                res.append([proc.info["pid"], proc.info["name"]])
+            return res
+            
+        def find(name):
+            pyimport psutil
+            res = []
+            for proc in psutil.process_iter(["pid", "name"]):
+                if name in proc.info["name"]:
+                    res.append([proc.info["pid"], proc.info["name"]])
+            return res
+            
+        def kill(pid):
+            pyimport psutil
+            proc = psutil.Process(pid)
+            proc.kill()
+
+namespace Utils:
+    def map(func, items):
+        res = []
+        for i in items:
+            res.append(func(i))
+        return res
+        
+    def filter(func, items):
+        res = []
+        for i in items:
+            if func(i):
+                res.append(i)
+        return res
+
+    def find(func, items):
+        for i in items:
+            if func(i):
+                return i
+        return None
+
+    def join(items, sep):
+        if len(items) == 0: return ""
+        res = str(items[0])
+        first = 1
+        for i in items:
+            if first:
+                first = 0
+            else:
+                res = res + sep + str(i)
+        return res
+
+    def range(start, end):
+        res = []
+        i = start
+        while i < end:
+            res.append(i)
+            i = i + 1
+        return res
+
+    def reverse(items):
+        res = []
+        i = len(items) - 1
+        while i >= 0:
+            res.append(items[i])
+            i = i - 1
+        return res
+
+    def contains(items, item):
+        for i in items:
+            if i == item: return true
+        return false
+
+namespace String:
+    def upper(s): return s.upper()
+    def lower(s): return s.lower()
+    def split(s, sep): return s.split(sep)
+    def replace(s, old, new): return s.replace(old, new)
+    def strip(s): return s.strip()
+    def starts_with(s, prefix): return s.startswith(prefix)
+    def ends_with(s, suffix): return s.endswith(suffix)
+    def capitalize(s): return s.capitalize()
+    def is_digit(s): return s.isdigit()
+
+namespace Launcher:
+    def set_theme(name):
+        return _g_set_theme(name)
+        
+    def set_bg_color(color):
+        return _g_set_bg_color(color)
+        
+    def set_bg_image(path):
+        return _g_set_bg_image(path)
+        
+    def set_style(selector, property, value):
+        return _g_set_style(selector, property, value)
+    
+    def get_programs():
+        return _g_get_programs()
+        
+    def start(name):
+        return _g_run(name)
+        
+    def stop(name):
+        return _g_stop(name)
+        
+    def status(name):
+        return _g_status(name)
+        
+    def get_info(name):
+        return _g_get_tile_info(name)
+        
+    def set_info(name, info):
+        return _g_set_tile_info(name, info)
+    
+    def hide():
+        return _g_hide()
+        
+    def show():
+        return _g_show()
+        
+    def close():
+        return _g_close()
+        
+    def notify(title, msg):
+        return _g_notify(title, msg)
+        
+    def add(name, path, icon, color, args, workdir, is_script, is_background, is_hidden):
+        return _g_add_program(name, path, icon, color, args, workdir, is_script, is_background, is_hidden)
+
+namespace Shared:
+    def set(key, value):
+        return _g_shared_set(key, value)
+        
+    def get(key, default):
+        return _g_shared_get(key, default)
+        
+    def keys():
+        return _g_shared_keys()
+    def has(key):
+        k = _g_shared_keys()
+        for item in k:
+            if item == key: return true
+        return false
+
+# Короткі аліаси для часто вживаних функцій
+
+def print(msg): 
+    return _g_print(msg)
+
+def input(promt): 
+    return _g_input(promt)
+
+def now(): return time.time()
+
+def log(msg):
+    s_msg = str(msg)
+    if s_msg == "":
+        _g_print("[LOG]")
+        return None
+    
+    # Якщо є переноси рядків, префіксуємо кожен
+    lines = s_msg.split("\n")
+    for line in lines:
+        if line == "":
+            _g_print("[LOG]")
+        else:
+            _g_print("[LOG] " + line)
+
+def line():
+    log("========================================")
+
+def delay(ms): System.sleep(ms)

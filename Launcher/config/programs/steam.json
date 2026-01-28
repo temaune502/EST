@@ -1,0 +1,15 @@
+{
+    "name": "Steam",
+    "path": "C:\\Program Files (x86)\\Steam\\steam.exe",
+    "icon": "icons\\steam.png",
+    "color": "#3498db",
+    "args": "",
+    "workdir": "C:\\Program Files (x86)\\Steam",
+    "is_script": false,
+    "background_worker": false,
+    "hidden": false,
+    "pos": [
+        790,
+        10
+    ]
+}

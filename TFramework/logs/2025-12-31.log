@@ -1,0 +1,14 @@
+[2025-12-31 18:39:21] [INFO] Workspace: C:\Users\temaune\Desktop\EST\TFramework
+[2025-12-31 18:39:21] [INFO] Store: version=1.0.0, user=admin
+[2025-12-31 18:39:21] [INFO] note.txt content: Hello from TFramework.
+Line2.
+[2025-12-31 18:39:21] [INFO] config.json content: {'enabled': True, 'count': 1}
+[2025-12-31 18:39:21] [INFO] SHA256(note.txt) = 433a343ef5edd957d8b39b8d68335975a16215132ff4ec4911badcddc4ec3a7d
+[2025-12-31 18:39:21] [INFO] Archive created: demo_files\demo.zip
+[2025-12-31 18:39:21] [INFO] Thread task running...
+[2025-12-31 18:39:21] [INFO] Thread task done.
+[2025-12-31 18:39:22] [INFO] Scheduled task executed
+[2025-12-31 18:39:22] [INFO] Ping google.com:80: True
+[2025-12-31 18:39:22] [INFO] UDPClient initialized. Use it to communicate between your apps.
+[2025-12-31 18:39:22] [INFO] AML Runtime initialized. Executing test script...
+[2025-12-31 18:39:22] [INFO] Demo complete.

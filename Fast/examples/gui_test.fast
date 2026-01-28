@@ -1,0 +1,31 @@
+pyimport PySide6.QtWidgets as widgets
+pyimport PySide6.QtCore as core
+
+def main():
+    app = widgets.QApplication([])
+    
+    window = widgets.QWidget()
+    window.setWindowTitle("Fast DSL + PySide6")
+    window.resize(300, 200)
+    
+    layout = widgets.QVBoxLayout(window)
+    
+    label = widgets.QLabel("Привіт з Fast DSL!")
+    layout.addWidget(label)
+    
+    btn = widgets.QPushButton("Натисни мене")
+    layout.addWidget(btn)
+    
+    # В пайтоні ми б зробили lambda: print(...), 
+    # в DSL ми можемо спробувати передати функцію DSL
+    def on_click():
+        print("Кнопка натиснута!")
+        label.setText("Дякую за натискання!")
+    
+    btn.clicked.connect(on_click)
+    
+    window.show()
+    print("GUI запущено...")
+    app.exec()
+
+main()

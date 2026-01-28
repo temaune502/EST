@@ -1,0 +1,58 @@
+import std
+
+def test_json():
+    std.log("--- Testing JSON ---")
+    data = {"name": "Fast DSL", "version": 1.0, "features": ["fast", "simple"]}
+    json_str = std.System.JSON.stringify(data, 4)
+    std.log("Stringified: " + json_str)
+    
+    parsed = std.System.JSON.parse(json_str)
+    std.log("Parsed Name: " + str(parsed["name"]))
+    std.log("")
+
+def test_io_and_paths():
+    std.log("--- Testing IO and Paths ---")
+    test_dir = "test_data"
+    std.System.IO.mkdir(test_dir)
+    
+    file_path = std.System.IO.join(test_dir, "hello.txt")
+    std.System.IO.write_file(file_path, "Hello Fast!")
+    std.System.IO.append_file(file_path, "\nNew line.")
+    
+    if std.System.IO.exists(file_path):
+        content = std.System.IO.read_file(file_path)
+        std.log("File content: " + content)
+        std.log("Base name: " + std.System.IO.base_name(file_path))
+        std.log("Ext: " + std.System.IO.ext(file_path))
+    
+    # Cleanup
+    std.System.IO.delete(test_dir)
+    std.log("")
+
+def test_processes():
+    std.log("--- Testing Processes ---")
+    # Test simple command execution
+    std.log("Running python print...")
+    res = std.System.Process.run("py -c \"print('HelloFromPython')\"")
+    std.log("Exit code: " + str(res[0]))
+    std.log("Output (stdout): " + str(res[1]).strip())
+    std.log("Output (stderr): " + str(res[2]).strip())
+    
+    # Test process finding (find python)
+    std.log("Finding python processes...")
+    procs = std.System.Process.find("python")
+    if len(procs) > 0:
+        std.log("Found " + str(len(procs)) + " python processes")
+        std.log("First one: PID=" + str(procs[0][0]) + ", Name=" + procs[0][1])
+    std.log("")
+
+def main():
+    try:
+        test_json()
+        test_io_and_paths()
+        test_processes()
+        std.log("All tests completed successfully!")
+    except Exception as e:
+        std.log("Error during tests: " + str(e))
+
+main()

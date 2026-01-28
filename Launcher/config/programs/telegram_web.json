@@ -1,0 +1,16 @@
+{
+    "name": "Telegram Web",
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome_proxy.exe",
+    "icon": "icons\\telegram_web.png",
+    "color": "#3498db",
+    "args": "--profile-directory=\"Profile 1\" --app-id=majiogicmcnmdhhlgmkahaleckhjbmlk",
+    "workdir": "C:\\Program Files\\Google\\Chrome\\Application",
+    "is_script": false,
+    "background_worker": false,
+    "hidden": false,
+    "pos": [
+        1180,
+        10
+    ],
+    "launches": 2
+}

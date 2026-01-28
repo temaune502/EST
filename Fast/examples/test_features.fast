@@ -1,0 +1,36 @@
+import std
+
+def test_error_handling():
+    std.log("Testing error handling...")
+    try:
+        std.log("Inside try block")
+        # trigger an error
+        x = 1 / 0
+    except Exception as e:
+        std.log("Caught exception: " + str(e))
+    std.log("After try/except")
+
+def test_types():
+    std.log("Testing type hints (syntax only for now)...")
+    x: int = 10
+    y = "fffsgsdgs"
+    print(y)
+    std.log("x = " + str(x))
+    
+    def greet(name: str):
+        std.log("Hello, " + name)
+        
+    greet("Fast User")
+    
+    std.log("Testing type mismatch (should fail)...")
+    try:
+        y: int = "this is not an int"
+    except Exception as e:
+        std.log("Caught type error: " + str(e))
+
+def main():
+    test_error_handling()
+    std.log("")
+    test_types()
+
+main()

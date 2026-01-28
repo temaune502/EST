@@ -1,0 +1,40 @@
+import std
+import control
+
+def main():
+    std.line()
+    std.log("Fast Autoclicker (using control.fast)")
+    std.log("Налаштування: Права кнопка миші кожні 15 секунд")
+    std.log("Активація/Деактивація: Ctrl + 1")
+    std.log("Для виходу натисніть Ctrl + C у консолі")
+    std.line()
+
+    active = false
+    last_click = 0
+
+    std.log("Очікування натискання Ctrl + 1...")
+
+    while true:
+        # Використовуємо обгортку control.Keyboard
+        if control.Keyboard.is_pressed("ctrl+1"):
+            if active == false:
+                active = true
+                std.log(">>> АВТОКЛІКЕР АКТИВОВАНО")
+                last_click = 0 
+            else:
+                active = false
+                std.log("<<< АВТОКЛІКЕР ДЕАКТИВОВАНО")
+            
+            std.delay(300)
+
+        if active == true:
+            nows = now()
+            if nows - last_click >= 15:
+                std.log("Клік! (права кнопка)")
+                # Використовуємо обгортку control.Mouse
+                control.Mouse.right_click()
+                last_click = nows
+
+        std.delay(50)
+
+main()

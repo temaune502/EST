@@ -1,0 +1,16 @@
+{
+    "name": "Prism Launcher",
+    "path": "C:\\Users\\temaune\\AppData\\Local\\Programs\\PrismLauncher\\prismlauncher.exe",
+    "workdir": "C:\\Users\\temaune\\AppData\\Local\\Programs\\PrismLauncher",
+    "args": "",
+    "icon": "icons\\prism_launcher.png",
+    "color": "#9900db",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 3,
+    "pos": [
+        530,
+        270
+    ]
+}

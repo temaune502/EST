@@ -1,0 +1,9 @@
+def used_func():
+    print("Used")
+
+def unused_func():
+    print("Unused")
+
+used_func()
+def main():
+    print("In main")

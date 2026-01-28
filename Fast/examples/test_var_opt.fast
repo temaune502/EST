@@ -1,0 +1,3 @@
+used_var = 10
+unused_var = 20
+print(used_var)

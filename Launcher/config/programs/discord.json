@@ -1,0 +1,16 @@
+{
+    "name": "Discord",
+    "path": "C:\\Users\\temaune\\AppData\\Local\\Discord\\Update.exe",
+    "workdir": "C:\\Users\\temaune\\AppData\\Local\\Discord\\app-1.0.9220",
+    "args": "--processStart Discord.exe",
+    "icon": "icons\\discord.png",
+    "color": "#4500db",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 2,
+    "pos": [
+        660,
+        270
+    ]
+}

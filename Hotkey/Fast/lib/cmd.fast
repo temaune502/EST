@@ -1,0 +1,71 @@
+# Модуль для роботи з консоллю та системними командами
+import std
+
+pyimport subprocess
+pyimport os
+pyimport sys
+
+namespace Console:
+    # Очистити консоль
+    def clear():
+        if os.name == "nt":
+            os.system("cls")
+        else:
+            os.system("clear")
+
+    # Встановити заголовок вікна консолі
+    def set_title(title):
+        if os.name == "nt":
+            os.system("title " + str(title))
+
+    # Виконати команду та чекати на завершення
+    def run(command):
+        return subprocess.run(command, shell=true)
+
+    # Виконати команду в фоновому режимі (без очікування)
+    def spawn(command):
+        return subprocess.Popen(command, shell=true)
+
+    # Отримати вивід команди як рядок
+    def get_output(command):
+        try:
+            # Використовуємо subprocess.check_output для отримання виводу
+            result = subprocess.check_output(command, shell=true, stderr=subprocess.STDOUT)
+            return str(result.decode("utf-8", "ignore"))
+        except Exception as e:
+            return "Error: " + str(e)
+
+    # Отримати поточну робочу директорію
+    def get_cwd():
+        return os.getcwd()
+
+    # Змінити робочу директорію
+    def set_cwd(path):
+        os.chdir(path)
+
+    # Отримати значення змінної оточення
+    def get_env(name):
+        return os.environ.get(name)
+
+    # Встановити значення змінної оточення
+    def set_env(name, value):
+        os.environ.update({name: str(value)})
+
+    # Запустити зовнішню програму (наприклад, "notepad.exe")
+    def open_app(app_path):
+        return os.startfile(app_path)
+
+    # Перевірити чи існує команда в системі
+    def exists(cmd_name):
+        if os.name == "nt":
+            return os.system("where " + cmd_name + " >nul 2>nul") == 0
+        else:
+            return os.system("which " + cmd_name + " >/dev/null 2>&1") == 0
+
+    # Список запущених процесів (потрібен psutil)
+    def list_processes():
+        pyimport psutil
+        procs = []
+        for proc in psutil.process_iter(["pid", "name"]):
+            procs.append(proc.info)
+        return procs

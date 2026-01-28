@@ -1,0 +1,34 @@
+namespace SysInfo:
+    def show():
+        print("=== System Information ===")
+        print("OS:", platform)
+        print("CPU:", cpu)
+        print("Current Time:", date())
+        print("CWD:", cwd())
+
+namespace FileTest:
+    def run():
+        print("\n=== File System Operations ===")
+        test_dir = "temp_test_dir"
+        
+        if not exists(test_dir):
+            print("Creating directory:", test_dir)
+            mkdir(test_dir)
+        
+        files = ls(".")
+        print("Files in current directory:", len(files))
+        
+        # Example of shell command
+        print("\nRunning 'whoami' via shell:")
+        user = exec("whoami")
+        print("Current user:", user)
+
+def main():
+    SysInfo.show()
+    FileTest.run()
+    
+    print("\nWaiting 1 second...")
+    sleep(1)
+    print("Done at:", date())
+
+main()

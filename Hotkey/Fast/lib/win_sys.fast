@@ -1,0 +1,58 @@
+pyimport ctypes
+pyimport os
+
+def lock():
+    # Блокування комп'ютера
+    return ctypes.windll.user32.LockWorkStation()
+
+def is_admin():
+    # Перевірка на права адміністратора
+    try:
+        return ctypes.windll.shell32.IsUserAnAdmin() != 0
+    except:
+        return false
+
+def get_uptime():
+    # Отримати час роботи системи в секундах
+    millis = ctypes.windll.kernel32.GetTickCount64()
+    return millis / 1000
+
+def shutdown():
+    # Вимкнення
+    return shell("shutdown /s /t 0")
+
+def restart():
+    # Перезавантаження
+    return shell("shutdown /r /t 0")
+
+def hibernate():
+    # Гібернація
+    return shell("shutdown /h")
+
+def set_wallpaper(path):
+    # Встановити шпалери робочого столу
+    abs_path = os.path.abspath(path)
+    SPI_SETDESKWALLPAPER = 20
+    return ctypes.windll.user32.SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, abs_path, 3)
+
+def get_env(name):
+    # Отримати змінну оточення Windows
+    return os.environ.get(str(name))
+
+def set_env(name, value):
+    # Тимчасово встановити змінну оточення
+    os.environ[str(name)] = str(value)
+    return true
+
+def get_screen_size():
+    # Отримати роздільну здатність екрану
+    user32 = ctypes.windll.user32
+    width = user32.GetSystemMetrics(0)
+    height = user32.GetSystemMetrics(1)
+    return {"width": width, "height": height}
+
+def empty_recycle_bin():
+    # Очистити кошик
+    SHEmptyRecycleBinW = ctypes.windll.shell32.SHEmptyRecycleBinW
+    # 1 = SHERB_NOCONFIRMATION, 2 = SHERB_NOPROGRESSUI, 4 = SHERB_NOSOUND
+    return SHEmptyRecycleBinW(0, null, 1 | 2 | 4)

@@ -1,0 +1,19 @@
+# Скрипт-слайдшоу для фону лаунчера (демонстрація кольорів)
+import std
+
+def main():
+    std.log("Запуск слайдшоу кольорів...")
+    
+    colors = ["#1abc9c", "#2ecc71", "#3498db", "#9b59b6", "#34495e", "#f1c40f", "#e67e22", "#e74c3c"]
+    
+    std.log("Почергова зміна кольорів фону кожні 2 секунди...")
+    
+    for color in colors:
+        std.log("Встановлення кольору: " + color)
+        std.Launcher.set_bg_color(color)
+        std.delay(2000)
+    
+    std.log("Слайдшоу завершено. Повернення до теми...")
+    std.Launcher.set_theme("dark")
+
+main()

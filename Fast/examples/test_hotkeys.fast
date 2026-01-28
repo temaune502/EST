@@ -1,0 +1,30 @@
+import std
+import hotkey_tools
+
+def main():
+    std.log("--- Тестування Hotkey Tools ---")
+    
+    # 1. Робота з вікнами
+    title = hotkey_tools.Win.get_active_title()
+    std.log("Активне вікно: " + title)
+    
+    # 2. Робота з буфером обміну
+    old_clip = hotkey_tools.Clipboard.get_text()
+    std.log("Старий буфер: " + old_clip)
+    
+    hotkey_tools.Clipboard.set_text("Hello from Fast DSL!")
+    new_clip = hotkey_tools.Clipboard.get_text()
+    std.log("Новий буфер: " + new_clip)
+    
+    # Повертаємо як було
+    hotkey_tools.Clipboard.set_text(old_clip)
+    
+    # 3. Час
+    std.log("Поточний час: " + hotkey_tools.Tools.get_timestamp())
+    
+    # 4. Сповіщення (може з'явитися в системі)
+    hotkey_tools.Tools.notify("Fast DSL", "Хоткей активовано!")
+    
+    std.log("Тест завершено.")
+
+main()

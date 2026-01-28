@@ -1,0 +1,33 @@
+import std
+
+def main():
+    std.log("--- Testing 'not' and '!' operators ---")
+    
+    a = true
+    b = false
+    
+    # Test 'not'
+    std.log("not true = " + str(not a))
+    std.log("not false = " + str(not b))
+    
+    # Test '!'
+    std.log("!true = " + str(!a))
+    std.log("!false = " + str(!b))
+    
+    # Test complex expressions
+    if !b:
+        std.log("Success: !false is true")
+        
+    if not (a and b):
+        std.log("Success: not (true and false) is true")
+        
+    # Test double negation
+    std.log("!!true = " + str(!!a))
+    
+    # Test '!=' operator (should not be broken)
+    if a != b:
+        std.log("Success: '!=' operator still works")
+    
+    std.log("--- Test finished ---")
+
+main()

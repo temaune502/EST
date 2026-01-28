@@ -1,0 +1,38 @@
+# Демонстрація GUI у Fast DSL
+import std
+import gui
+import hotkey_tools
+
+def main():
+    # 1. Створюємо головне вікно
+    window = gui.GUI.create_window("Fast DSL Control Panel", 400, 300)
+    
+    # 2. Додаємо заголовок
+    gui.GUI.add_label(window, "Керування автоматизацією")
+    
+    # 3. Поле вводу
+    gui.GUI.add_label(window, "Введіть текст для буфера:")
+    input_field = gui.GUI.add_input(window)
+    
+    # 4. Кнопки з діями
+    def on_save():
+        text = gui.GUI.get_value(input_field)
+        hotkey_tools.Clipboard.set_text(text)
+        gui.GUI.info("Успіх", "Текст збережено в буфер обміну!")
+
+    def on_notify():
+        text = gui.GUI.get_value(input_field)
+        if text == "":
+            text = "Привіт з Fast DSL!"
+        hotkey_tools.Tools.notify("GUI сповіщення", text)
+
+    gui.GUI.add_button(window, "Копіювати в буфер", on_save)
+    gui.GUI.add_button(window, "Надіслати сповіщення", on_notify)
+    gui.GUI.add_button(window, "Закрити", lambda: gui.GUI.close(window))
+    
+    # 5. Запуск
+    std.log("GUI запущенo...")
+    gui.GUI.run(window)
+    std.log("GUI закрито.")
+
+main()

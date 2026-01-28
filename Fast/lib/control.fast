@@ -1,0 +1,47 @@
+# Library for controlling Mouse and Keyboard in Fast DSL
+
+pyimport pyautogui
+pyimport keyboard
+
+namespace Mouse:
+    # Кліки
+    def click(button): 
+        # button: "left", "right", "middle"
+        pyautogui.click(button=button)
+        
+    def left_click(): pyautogui.click(button="left")
+    def right_click(): pyautogui.click(button="right")
+    def double_click(): pyautogui.doubleClick()
+    
+    # Рух
+    def move(x, y): pyautogui.moveTo(x, y)
+    def move_rel(x, y): pyautogui.moveRel(x, y)
+    
+    # Позиція
+    def get_pos():
+        pos = pyautogui.position()
+        return [pos.x, pos.y]
+        
+    def scroll(clicks): pyautogui.scroll(clicks)
+
+namespace Keyboard:
+    # Клавіші
+    def press(key): keyboard.press_and_release(key)
+    def hold(key): keyboard.press(key)
+    def release(key): keyboard.release(key)
+    
+    # Текст
+    def type(text, interval):
+        # interval в секундах
+        pyautogui.write(text, interval=interval)
+        
+    # Стан
+    def is_pressed(key):
+        return keyboard.is_pressed(key)
+        
+    def wait(key):
+        keyboard.wait(key)
+
+    # Гарячі клавіші
+    def add_hotkey(hotkey, callback):
+        keyboard.add_hotkey(hotkey, callback)

@@ -1,0 +1,16 @@
+import eco
+import std
+
+def on_msg(payload):
+    std.log(payload)
+
+def main():
+    std.log("Start")
+    eco.Eco.init("Control.1", on_msg)
+
+    while True:
+        them = std.input("write them name: ")
+        eco.Eco.switch_effect(them)
+
+
+main()

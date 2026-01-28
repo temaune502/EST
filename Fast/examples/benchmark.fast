@@ -1,0 +1,71 @@
+import std
+
+# 1. Рекурсивний Фібоначчі (важке завдання для стеку та викликів функцій)
+def fib(n):
+    if n <= 1: return n
+    return fib(n - 1) + fib(n - 2)
+
+# 2. Пошук простих чисел (важке завдання для циклів та арифметики)
+def count_primes(limit):
+    count = 0
+    n = 2
+    while n <= limit:
+        is_prime = true
+        d = 2
+        # Проста перевірка (n**0.5 була б швидшою, але це бенчмарк)
+        while d * d <= n:
+            if n % d == 0:
+                is_prime = false
+                break
+            d = d + 1
+        if is_prime:
+            count = count + 1
+        n = n + 1
+    return count
+
+# 3. Маніпуляції зі списками (важке завдання для пам'яті та вбудованих структур)
+def list_stress_test(size):
+    l = []
+    i = 0
+    while i < size:
+        l.append(i)
+        i = i + 1
+    
+    sum_val = 0
+    for x in l:
+        sum_val = sum_val + x
+    return sum_val
+
+def main():
+    std.line()
+    std.log("FAST DSL BENCHMARK")
+    std.line()
+
+    # Тест 1: Фібоначчі
+    std.log("Running Fibonacci(25)...")
+    start = now()
+    result = fib(25)
+    end = now()
+    std.log("Result: " + str(result))
+    std.log("Time: " + str(end - start) + " seconds")
+    std.log("")
+
+    # Тест 2: Прості числа
+    std.log("Counting primes up to 5000...")
+    start = now()
+    result = count_primes(5000)
+    end = now()
+    std.log("Result: " + str(result))
+    std.log("Time: " + str(end - start) + " seconds")
+    std.log("")
+
+    # Тест 3: Списки
+    std.log("List stress test (100,000 items)...")
+    start = now()
+    result = list_stress_test(100000)
+    end = now()
+    std.log("Result (sum): " + str(result))
+    std.log("Time: " + str(end - start) + " seconds")
+    std.line()
+
+main()

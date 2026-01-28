@@ -1,0 +1,38 @@
+# Example demonstrating Shared Memory and Style Control in Fast DSL
+
+def main():
+    log("Запуск демонстраційного скрипта...")
+    
+    # 1. Робота зі спільною пам'яттю
+    Shared.set("launcher_version", "1.5.0")
+    Shared.set("last_run_time", date())
+    
+    version = Shared.get("launcher_version", "unknown")
+    last_run = Shared.get("last_run_time", "never")
+    
+    log("Версія лаунчера: " + version)
+    log("Останній запуск: " + last_run)
+    
+    # 2. Керування стилями
+    log("Зміна фону лаунчера через 2 секунди...")
+    delay(2000)
+    
+    # Змінюємо колір фону
+    Launcher.set_bg_color("#2c3e50")
+    Launcher.notify("Стиль оновлено", "Колір фону змінено на темно-синій")
+    
+    delay(2000)
+    
+    # Змінюємо стиль конкретного елемента (наприклад, усіх кнопок)
+    log("Зміна стилю кнопок...")
+    Launcher.set_style("QPushButton", "background-color", "#e74c3c")
+    Launcher.set_style("QPushButton", "border-radius", "10px")
+    
+    delay(2000)
+    
+    log("Повернення до стандартної теми...")
+    Launcher.set_theme("dark")
+    
+    log("Демонстрацію завершено.")
+
+main()

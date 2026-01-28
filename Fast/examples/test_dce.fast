@@ -1,0 +1,5 @@
+import std
+
+def main():
+    x = Math.sin(1)
+    print(x)

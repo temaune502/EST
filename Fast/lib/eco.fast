@@ -1,0 +1,92 @@
+# Екосистема та керування шпалерами для Fast DSL
+import std
+
+# Імпортуємо функцію створення клієнта з нашої Python-обгортки
+
+pyimport client as py_clientt
+
+
+
+namespace Eco:
+    # Глобальний клієнт для екосистеми
+    client = null
+    receiver = "WALLPAPER.*" # Назва отримувача за замовчуванням
+
+    def init(name, callback):
+        # Ініціалізація клієнта екосистеми з опціональним колбеком
+        Eco.client = py_clientt.create_client(name, callback)
+        std.log("Eco initialized as: " + name)
+
+    def set_receiver(name):
+        # Змінити отримувача команд (за замовчуванням Wallpaper)
+        Eco.receiver = name
+
+    def broadcast(payload):
+        # Надіслати повідомлення всім у мережі
+        cl = Eco.client
+        if cl == null:
+            std.log("Error: Eco not initialized. Call Eco.init(name, callback) first.")
+            return false
+        return cl.send(Eco.receiver, payload)
+
+    def switch_effect(effect_name):
+        # Плавно перемикає поточний ефект
+        return broadcast({
+            "cmd": "switch_effect",
+            "name": effect_name
+        })
+
+    def set_show_background(show):
+        # Вмикає або вимикає малювання власного фону ефекту
+        return broadcast({
+            "cmd": "set_show_background",
+            "show": show
+        })
+
+    def load_preset(preset_name):
+        # Завантажує пресет конфігурації
+        return broadcast({
+            "cmd": "load_preset",
+            "name": preset_name
+        })
+
+    def update_widget(widget_id, config):
+        # Оновлює налаштування конкретного віджета
+        return broadcast({
+            "cmd": "update_widget",
+            "id": widget_id,
+            "config": config
+        })
+
+    def update_config(params):
+        # Змінює глобальні параметри програми
+        return broadcast({
+            "cmd": "update_config",
+            "params": params
+        })
+
+    def set_background(bg_type, path_or_color):
+        # Встановлює фон (image або color)
+        config = {"type": bg_type}
+        if bg_type == "image":
+            config["path"] = path_or_color
+        else:
+            config["color"] = path_or_color
+        
+        return broadcast({
+            "cmd": "set_background",
+            "config": config
+        })
+
+    def restart_render():
+        # Перезапуск рендеру
+        return broadcast({"cmd": "restart_render"})
+
+    # --- Загальні функції екосистеми ---
+    
+    def send_to(receiver, payload):
+        # Надіслати довільне повідомлення будь-якому клієнту
+        if Eco.client == null:
+            std.log("Error: Eco not initialized. Call Eco.init(name, callback) first.")
+            return false
+        return client.send(receiver, payload)

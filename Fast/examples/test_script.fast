@@ -1,0 +1,11 @@
+namespace Test:
+    def hello(name):
+        print("CLI Test: Hello,", name)
+
+def main():
+    print("Starting script execution...")
+    for i in [1, 2, 3]:
+        print("Iteration:", i)
+    Test.hello("World")
+
+main()

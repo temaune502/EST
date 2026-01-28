@@ -1,0 +1,15 @@
+{
+    "name": "Epic Games Launcher",
+    "path": "C:\\Program Files (x86)\\Epic Games\\Launcher\\Portal\\Binaries\\Win32\\EpicGamesLauncher.exe",
+    "icon": "icons\\epic_games_launcher.png",
+    "color": "#3498db",
+    "args": "",
+    "workdir": "C:\\Program Files (x86)\\Epic Games\\",
+    "is_script": false,
+    "background_worker": false,
+    "hidden": false,
+    "pos": [
+        660,
+        10
+    ]
+}

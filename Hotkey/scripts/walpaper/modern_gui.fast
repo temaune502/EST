@@ -1,0 +1,255 @@
+# Переписаний WCG.py на Fast DSL
+# Повна підтримка GUI PySide6 та UDP клієнта
+
+pyimport sys
+pyimport os
+pyimport json
+pyimport socket
+pyimport PySide6.QtWidgets as QtWidgets
+pyimport PySide6.QtCore as QtCore
+pyimport PySide6.QtGui as QtGui
+
+# Імпорт кастомних модулів (через Python interop)
+# Примітка: lib/ вже є у шляхах пошуку рантайму
+pyimport client
+pyimport effects
+UDPClient = client.UDPClient
+
+# Спроба імпортувати EffectRegistry, якщо файл effects.py існує
+# Якщо ні - використовуємо Mock
+namespace MockEffects:
+    effects = {"Rainbow": {}, "Matrix": {}, "Pulse": {}, "Wave": {}, "Solid": {}}
+effects_exists = True
+EffectRegistry = effects.EffectRegistry
+
+# Аліаси для PySide6
+Qt = QtCore.Qt
+QTimer = QtCore.QTimer
+QSize = QtCore.QSize
+QColor = QtGui.QColor
+QFont = QtGui.QFont
+QIcon = QtGui.QIcon
+QPalette = QtGui.QPalette
+
+# Допоміжна функція для затемнення кольору
+def darken_color(hex_color, amount):
+    color = QColor(hex_color)
+    h, s, v, a = color.getHsv()
+    new_v = v - amount
+    if new_v < 0:
+        new_v = 0
+    color.setHsv(h, s, new_v, a)
+    return color.name()
+
+# Фабрика для створення сучасних кнопок
+def create_modern_button(text, color):
+    btn = QtWidgets.QPushButton(text)
+    
+    # Генеруємо стилі
+    d1 = darken_color(color, 20)
+    d2 = darken_color(color, 40)
+    
+    style = "QPushButton { background-color: " + color + "; color: white; border-radius: 0px; padding: 6px; font-size: 12px; font-weight: bold; border: 1px solid rgba(255,255,255,0.1); } "
+    style = style + "QPushButton:hover { background-color: " + d1 + "; border: 1px solid rgba(255,255,255,0.3); } "
+    style = style + "QPushButton:pressed { background-color: " + d2 + "; }"
+    
+    btn.setStyleSheet(style)
+    return btn
+
+# Головний контролер додатка
+namespace WallpaperController:
+    # Зберігання стану
+    window = null
+    client = null
+    status_label = null
+    fx_list = null
+    preset_list = null
+    _bg_state = true
+
+    def get_presets_list():
+        presets = []
+        preset_dir = os.path.join(os.getcwd(), "res/presets")
+        if os.path.exists(preset_dir):
+            for file in os.listdir(preset_dir):
+                if file.endswith(".json"):
+                    presets.append(file.replace(".json", ""))
+        return presets
+
+    def init_ui(win):
+        # Налаштування палітри (Dark Theme)
+        palette = QPalette()
+        palette.setColor(QPalette.Window, QColor(25, 25, 28))
+        palette.setColor(QPalette.WindowText, Qt.white)
+        win.setPalette(palette)
+
+        central = QtWidgets.QWidget()
+        win.setCentralWidget(central)
+        main_layout = QtWidgets.QVBoxLayout(central)
+        main_layout.setSpacing(10)
+        main_layout.setContentsMargins(15, 15, 15, 15)
+
+        # Header
+        header = QtWidgets.QLabel("HWE CONTROL (FAST)")
+        header.setFont(QFont("Segoe UI", 14, QFont.Bold))
+        header.setAlignment(Qt.AlignCenter)
+        main_layout.addWidget(header)
+
+        # Status
+        WallpaperController.status_label = QtWidgets.QLabel("STATUS: CONNECTING")
+        WallpaperController.status_label.setFont(QFont("Segoe UI", 9, QFont.Bold))
+        WallpaperController.status_label.setStyleSheet("color: #f1c40f;")
+        WallpaperController.status_label.setAlignment(Qt.AlignCenter)
+        main_layout.addWidget(WallpaperController.status_label)
+
+        # Scroll Area
+        scroll = QtWidgets.QScrollArea()
+        scroll.setWidgetResizable(true)
+        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        scroll.setStyleSheet("background: transparent;")
+        
+        scroll_content = QtWidgets.QWidget()
+        scroll_layout = QtWidgets.QVBoxLayout(scroll_content)
+        scroll_layout.setSpacing(12)
+
+        # 1. Effects Group
+        fx_group = QtWidgets.QGroupBox("EFFECTS")
+        fx_group.setStyleSheet("QGroupBox { color: #888; font-size: 10px; font-weight: bold; border: 1px solid #333; margin-top: 10px; padding-top: 10px; border-radius: 0px; }")
+        fx_layout = QtWidgets.QVBoxLayout()
+        
+        WallpaperController.fx_list = QtWidgets.QListWidget()
+        WallpaperController.fx_list.setStyleSheet("QListWidget { background-color: #1e1e21; border: 1px solid #333; border-radius: 0px; color: #ccc; font-size: 11px; } QListWidget::item { padding: 6px; border-bottom: 1px solid #282828; } QListWidget::item:selected { background-color: #3498db; color: white; }")
+        
+        # Отримуємо ефекти
+        effects_list = []
+        if effects_exists:
+            registry = EffectRegistry()
+            effects_list = sorted(registry.effects.keys())
+        
+        # Якщо ефектів немає (або файл не існує), використовуємо Mock як запасний варіант
+        if len(effects_list) == 0:
+            effects_list = sorted(MockEffects.effects.keys())
+            
+        for fx in effects_list:
+            WallpaperController.fx_list.addItem(fx)
+        
+        def on_fx_clicked(item):
+            current = WallpaperController.fx_list.currentItem()
+            if current == null:
+                return
+            effect_name = current.text()
+            WallpaperController.client.send("WALLPAPER.*", {"cmd": "switch_effect", "name": effect_name})
+            print("Sent: switch_effect -> " + effect_name)
+
+        WallpaperController.fx_list.itemDoubleClicked.connect(on_fx_clicked)
+        fx_layout.addWidget(WallpaperController.fx_list)
+        
+        btn_apply = create_modern_button("APPLY EFFECT", "#2980b9")
+        btn_apply.clicked.connect(on_fx_clicked)
+        fx_layout.addWidget(btn_apply)
+        
+        fx_group.setLayout(fx_layout)
+        scroll_layout.addWidget(fx_group)
+
+        # 2. Presets Group
+        preset_group = QtWidgets.QGroupBox("PRESETS")
+        preset_group.setStyleSheet(fx_group.styleSheet())
+        preset_layout = QtWidgets.QVBoxLayout()
+        
+        WallpaperController.preset_list = QtWidgets.QListWidget()
+        WallpaperController.preset_list.setStyleSheet(WallpaperController.fx_list.styleSheet())
+        
+        presets = WallpaperController.get_presets_list()
+        for p in presets:
+            WallpaperController.preset_list.addItem(p)
+            
+        def on_preset_clicked(item):
+            current = WallpaperController.preset_list.currentItem()
+            if current == null:
+                return
+            preset_name = current.text()
+            WallpaperController.client.send("WALLPAPER.*", {"cmd": "load_preset", "name": preset_name})
+            print("Sent: load_preset -> " + preset_name)
+
+        WallpaperController.preset_list.itemDoubleClicked.connect(on_preset_clicked)
+        preset_layout.addWidget(WallpaperController.preset_list)
+        
+        btn_load = create_modern_button("LOAD THEME", "#27ae60")
+        btn_load.clicked.connect(on_preset_clicked)
+        preset_layout.addWidget(btn_load)
+        
+        preset_group.setLayout(preset_layout)
+        scroll_layout.addWidget(preset_group)
+
+        # 3. Actions Group
+        actions_group = QtWidgets.QGroupBox("ACTIONS")
+        actions_group.setStyleSheet(fx_group.styleSheet())
+        actions_layout = QtWidgets.QHBoxLayout()
+        actions_layout.setSpacing(5)
+        
+        def toggle_bg():
+            WallpaperController._bg_state = !WallpaperController._bg_state
+            WallpaperController.client.send("WALLPAPER.*", {"cmd": "set_show_background", "show": WallpaperController._bg_state})
+            print("Sent: set_show_background -> " + str(WallpaperController._bg_state))
+
+        def reset_render():
+            WallpaperController.client.send("WALLPAPER.*", {"cmd": "restart_render"})
+            print("Sent: restart_render")
+
+        btn_toggle = create_modern_button("TOGGLE BG", "#8e44ad")
+        btn_toggle.clicked.connect(toggle_bg)
+        actions_layout.addWidget(btn_toggle)
+        
+        btn_reset = create_modern_button("RESET", "#e67e22")
+        btn_reset.clicked.connect(reset_render)
+        actions_layout.addWidget(btn_reset)
+        
+        actions_group.setLayout(actions_layout)
+        scroll_layout.addWidget(actions_group)
+
+        scroll.setWidget(scroll_content)
+        main_layout.addWidget(scroll)
+        
+        # Footer
+        footer = QtWidgets.QLabel("temaune (Fast DSL Version)")
+        footer.setStyleSheet("color: #7f8c8d; font-size: 10px;")
+        footer.setAlignment(Qt.AlignCenter)
+        main_layout.addWidget(footer)
+
+    def update_status():
+        if WallpaperController.client and WallpaperController.client.connected:
+            WallpaperController.status_label.setText("Status: Connected to Server")
+            WallpaperController.status_label.setStyleSheet("color: #2ecc71; font-weight: bold;")
+        else:
+            WallpaperController.status_label.setText("Status: Disconnected / No Server")
+            WallpaperController.status_label.setStyleSheet("color: #e74c3c; font-weight: bold;")
+
+def main():
+    app = QtWidgets.QApplication(sys.argv)
+    
+    win = QtWidgets.QMainWindow()
+    win.setWindowTitle("HWE Control Center (Fast DSL)")
+    win.resize(320, 550)
+    win.setMinimumSize(QSize(300, 450))
+    
+    WallpaperController.window = win
+    WallpaperController.client = UDPClient(name="ADMIN.GUI_Controller")
+    
+    WallpaperController.init_ui(win)
+    
+    # Таймер для оновлення статусу
+    timer = QTimer()
+    timer.timeout.connect(WallpaperController.update_status)
+    timer.start(1000)
+    
+    # Обробка закриття (через перевизначення методу об'єкта)
+    def on_close(event):
+        WallpaperController.client.running = false
+        event.accept()
+    
+    win.closeEvent = on_close
+    
+    win.show()
+    sys.exit(app.exec())
+
+# Запуск
+main()

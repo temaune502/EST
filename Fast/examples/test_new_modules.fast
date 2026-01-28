@@ -1,0 +1,58 @@
+import std
+import cmd
+import image
+
+c = cmd.Console
+
+
+
+def test_cmd():
+    std.log("--- Тестування модуля cmd ---")
+    
+    # Встановлюємо заголовок консолі
+    c.set_title("Fast DSL Test")
+    
+    # Отримуємо вивід команди
+    std.log("Версія Python (через py):")
+    output = c.get_output("py --version")
+    std.log(output)
+    
+    # Перевіряємо робочу директорію
+    std.log("Поточна директорія: " + c.get_cwd())
+    
+    # Перевіряємо змінні оточення
+    c.set_env("FAST_TEST", "123")
+    std.log("FAST_TEST env: " + c.get_env("FAST_TEST"))
+    
+    # Перевіряємо чи існує команда
+    if c.exists("py"):
+        std.log("Команду 'py' знайдено в системі")
+    
+    # Очищуємо консоль (закоментовано, щоб не переривати лог)
+    # c.clear()
+
+def test_image():
+    std.log("--- Тестування модуля image ---")
+    
+    # Створюємо нове зображення (червоне 200x200)
+    img = image.Img.new(200, 200, "RGB", "red")
+    
+    # Додаємо текст
+    image.Img.add_text(img, "Fast DSL", 50, 90, "white")
+    
+    # Змінюємо розмір
+    img = image.Img.resize(img, 100, 100)
+    
+    # Зберігаємо
+    image.Img.save(img, "test_output.png")
+    std.log("Зображення збережено як test_output.png")
+    
+    # Показуємо (опціонально)
+    # image.Img.show(img)
+
+def main():
+    test_cmd()
+    test_image()
+    std.log("Тестування завершено успішно!")
+
+main()

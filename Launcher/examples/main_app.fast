@@ -1,0 +1,13 @@
+import math_lib
+pyimport math
+
+def main():
+    # Виклик функції з нашої fast бібліотеки
+    res = math_lib.add(10, 5)
+    print("Add from math_lib:", res)
+    print("Constants from math_lib:", math_lib.Constants.pi)
+
+    # Виклик з пайтон модуля
+    print("Python math sin(pi):", math.sin(math.pi))
+
+main()

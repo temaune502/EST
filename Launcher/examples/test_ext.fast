@@ -1,0 +1,48 @@
+import std
+
+def main():
+    std.line()
+    std.log("--- Testing CLI Arguments ---")
+    args = std.System.args()
+    std.log("Arguments count: " + str(len(args)))
+    std.log("Arguments list: " + str(args))
+    
+    if len(args) > 0:
+        std.log("Передані аргументи:")
+        i = 0
+        for a in args:
+            std.log("  [" + str(i) + "]: " + str(a))
+            i = i + 1
+    else:
+        std.log("Аргументи не передані. Спробуйте: py cli.py run test_ext.fast Hello World")
+
+    std.line()
+    std.log("--- Testing Math Extensions ---")
+    std.log("2 ** 3 = " + str(std.Math.pow(2, 3)))
+    std.log("Floor(3.7) = " + str(std.Math.floor(3.7)))
+    std.log("Ceil(3.1) = " + str(std.Math.ceil(3.1)))
+    std.log("Round(3.5) = " + str(std.Math.round(3.5)))
+    std.log("Round(3.4) = " + str(std.Math.round(3.4)))
+
+    std.line()
+    std.log("--- Testing String Extensions ---")
+    s = "  Hello, Fast DSL!  "
+    std.log("Original: '" + s + "'")
+    std.log("Stripped: '" + std.String.strip(s) + "'")
+    u = std.String.upper(s)
+    std.log("UPPER: " + u)
+    l = std.String.lower(s)
+    std.log("lower: " + l)
+    
+    csv = "apple,banana,cherry"
+    std.log("CSV split: " + str(std.String.split(csv, ",")))
+    
+    std.log("Starts with '  Hello': " + str(std.String.starts_with(s, "  Hello")))
+    std.log("Ends with '!  ': " + str(std.String.ends_with(s, "!  ")))
+
+    std.line()
+    std.log("--- Testing System Extensions ---")
+    std.log("Current Directory: " + str(std.System.cwd()))
+    std.line()
+
+main()

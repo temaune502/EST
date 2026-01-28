@@ -1,0 +1,24 @@
+# Constant folding test
+a = 1 + 2 * 3
+b = 10 > 5
+c = True and False
+d = not True
+e = - (10 + 20)
+
+log(a)
+log(b)
+log(c)
+log(d)
+log(e)
+
+# DCE test
+if False:
+    log("This should not be in bytecode")
+else:
+    log("This should be in bytecode")
+
+while False:
+    log("This loop should be gone")
+
+# Peephole test
+123 # PUSH_CONST + POP_TOP

@@ -1,0 +1,22 @@
+{
+  "effect": "matrix",
+  "fps": 30,
+  "render_mode": "live",
+  "frame_count": 90,
+  "scale_factor": 0.4,
+  "scaling_quality": "smooth",
+  "matrix": {
+    "columns_step": 20,
+    "trail_length": 15,
+    "speed_min": 110,
+    "speed_max": 240,
+    "head_color": "#40a0ff",
+    "trail_color": "#2080ff",
+    "background_dim_alpha": 26
+  },
+  "occlusion": {
+    "check_work_area": true,
+    "tolerance": 4,
+    "pause_on_occlude": true
+  }
+}

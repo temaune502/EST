@@ -1,0 +1,55 @@
+# Модуль для роботи з зображеннями (обгортка над PIL/Pillow)
+import std
+
+pyimport PIL.Image as Image
+pyimport PIL.ImageDraw as ImageDraw
+pyimport PIL.ImageFilter as ImageFilter
+
+namespace Img:
+    # Відкрити зображення з файлу
+    def open(path):
+        return Image.open(path)
+
+    # Створити нове зображення
+    # mode: "RGB", "RGBA", "L" (grayscale) тощо
+    # color: рядок (напр. "red") або кортеж (255, 0, 0)
+    def new(width, height, mode, color):
+        return Image.new(mode, [width, height], color)
+
+    # Зберегти зображення у файл
+    def save(img, path):
+        img.save(path)
+
+    # Змінити розмір зображення
+    def resize(img, width, height):
+        return img.resize([width, height])
+
+    # Повернути зображення на вказаний кут
+    def rotate(img, angle):
+        return img.rotate(angle)
+
+    # Обрізати зображення
+    def crop(img, left, top, right, bottom):
+        return img.crop([left, top, right, bottom])
+
+    # Показати зображення у стандартному переглядачі
+    def show(img):
+        img.show()
+
+    # Отримати розмір зображення [ширина, висота]
+    def get_size(img):
+        return img.size
+
+    # Конвертувати режим (напр. в чорно-білий "L")
+    def convert(img, mode):
+        return img.convert(mode)
+
+    # Застосувати блюр (розмиття)
+    def blur(img, radius):
+        return img.filter(ImageFilter.GaussianBlur(radius))
+
+    # Додати текст на зображення
+    def add_text(img, text, x, y, color):
+        draw = ImageDraw.Draw(img)
+        draw.text([x, y], text, fill=color)
+        return img

@@ -1,0 +1,21 @@
+{
+    "<ctrl>+<alt>+h": {
+        "path": "Fast/examples/test_simple.fast",
+        "mode": "native"
+    },
+    "<ctrl>+<shift>+e": {
+        "path": "scripts/walpaper/modern_gui.fast",
+        "mode": "external",
+        "hide_console": true
+    },
+    "<ctrl>+<shift>+m": {
+        "path": "scripts/message.fast",
+        "mode": "native",
+        "args": ["Привіт!", "Це повідомлення з аргументами."]
+    },
+    "<ctrl>+<alt>+<delete>": {
+        "path": "scripts/clean_recycle_bin.fast",
+        "mode": "external",
+        "hide_console": false
+    }
+}

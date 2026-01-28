@@ -1,0 +1,127 @@
+# Модуль для розширеної автоматизації через хоткеї
+import std
+import control
+import cmd
+
+pyimport ctypes
+pyimport pyperclip
+pyimport webbrowser
+pyimport datetime
+
+namespace Win:
+    # Отримати заголовок активного вікна
+    def get_active_title():
+        user32 = ctypes.windll.user32
+        hwnd = user32.GetForegroundWindow()
+        length = user32.GetWindowTextLengthW(hwnd)
+        buf = ctypes.create_unicode_buffer(length + 1)
+        user32.GetWindowTextW(hwnd, buf, length + 1)
+        return buf.value
+
+    # Мінімізувати активне вікно
+    def minimize_active():
+        user32 = ctypes.windll.user32
+        hwnd = user32.GetForegroundWindow()
+        user32.ShowWindow(hwnd, 6) # 6 = SW_MINIMIZE
+
+    # Максимізувати активне вікно
+    def maximize_active():
+        user32 = ctypes.windll.user32
+        hwnd = user32.GetForegroundWindow()
+        user32.ShowWindow(hwnd, 3) # 3 = SW_MAXIMIZE
+
+    # Закрити активне вікно (Alt+F4)
+    def close_active():
+        user32 = ctypes.windll.user32
+        hwnd = user32.GetForegroundWindow()
+        user32.PostMessageW(hwnd, 16, 0, 0) # 16 = WM_CLOSE
+
+    # Зробити вікно поверх усіх інших
+    def set_always_on_top(hwnd, enabled):
+        user32 = ctypes.windll.user32
+        top_val = -1 if enabled else -2 # -1 = HWND_TOPMOST, -2 = HWND_NOTOPMOST
+        user32.SetWindowPos(hwnd, top_val, 0, 0, 0, 0, 1 | 2) # 1=NOSIZE, 2=NOMOVE
+
+    # Отримати HWND активного вікна
+    def get_active_hwnd():
+        return ctypes.windll.user32.GetForegroundWindow()
+
+namespace Audio:
+    # Керування гучністю через емуляцію медіа-клавіш
+    def volume_up(): control.Keyboard.press("volume up")
+    def volume_down(): control.Keyboard.press("volume down")
+    def mute(): control.Keyboard.press("volume mute")
+    
+    # Керування медіа-плеєром
+    def play_pause(): control.Keyboard.press("play/pause media")
+    def next(): control.Keyboard.press("next track")
+    def prev(): control.Keyboard.press("previous track")
+
+namespace Screen:
+    # Зробити скріншот частини екрану і зберегти
+    def capture(path, x, y, w, h):
+        pyimport pyautogui
+        pyautogui.screenshot(path, region=[x, y, w, h])
+
+    # Зробити скріншот всього екрану
+    def screenshot(path):
+        pyimport pyautogui
+        pyautogui.screenshot(path)
+
+namespace Clipboard:
+    # Отримати текст з буфера обміну
+    def get_text():
+        return pyperclip.paste()
+
+    # Записати текст в буфер обміну
+    def set_text(text):
+        pyperclip.copy(str(text))
+
+    # Очистити буфер обміну
+    def clear():
+        pyperclip.copy("")
+
+namespace Web:
+    # Відкрити посилання в браузері
+    def open(url):
+        webbrowser.open(url)
+
+    # Пошук в Google
+    def google_search(query):
+        url = "https://www.google.com/search?q=" + str(query)
+        webbrowser.open(url)
+
+namespace Tools:
+    # Отримати поточний час у зручному форматі
+    def get_timestamp():
+        now = datetime.datetime.now()
+        return now.strftime("%H:%M:%S")
+
+    # Надрукувати вміст буфера обміну (емуляція клавіатури)
+    def type_clipboard():
+        text = Clipboard.get_text()
+        if text:
+            control.Keyboard.type(text, 0.01)
+
+    # Швидке сповіщення (через PowerShell)
+    def notify(title, message):
+        ps_script = "[reflection.assembly]::loadwithpartialname('System.Windows.Forms');"
+        ps_script = ps_script + "$obj = New-Object Windows.Forms.NotifyIcon;"
+        ps_script = ps_script + "$obj.Icon = [System.Drawing.SystemIcons]::Information;"
+        ps_script = ps_script + "$obj.BalloonTipTitle = '" + str(title) + "';"
+        ps_script = ps_script + "$obj.BalloonTipText = '" + str(message) + "';"
+        ps_script = ps_script + "$obj.Visible = $True;"
+        ps_script = ps_script + "$obj.ShowBalloonTip(5000);"
+        
+        cmd.Console.spawn("powershell -command \"" + ps_script + "\"")
+
+    # Завантажити файл з інтернету
+    def download(url, path):
+        pyimport requests
+        r = requests.get(url)
+        with open(path, 'wb') as f:
+            f.write(r.content)
+
+    # Виконати PowerShell скрипт
+    def ps_run(script):
+        cmd.Console.run("powershell -command \"" + str(script) + "\"")

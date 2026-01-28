@@ -1,0 +1,16 @@
+{
+    "name": "Trae",
+    "path": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Trae\\Trae.exe",
+    "workdir": "C:\\Users\\temaune\\AppData\\Local\\Programs\\Trae",
+    "args": "",
+    "icon": "icons\\trae.png",
+    "color": "#4bdb40",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 0,
+    "pos": [
+        140,
+        530
+    ]
+}

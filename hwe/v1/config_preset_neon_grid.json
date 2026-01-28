@@ -1,0 +1,32 @@
+{
+  "fps": 45,
+  "render_mode": "live",
+  "frame_count": 90,
+  "scale_factor": 0.4,
+  "scaling_quality": "fast",
+  "animation": {
+    "gradient_top": "#081018",
+    "gradient_mid": "#10243a",
+    "gradient_bottom": "#081828",
+    "scanlines_step": 3,
+    "scanlines_alpha": 14,
+    "glitch_bands": 4,
+    "glitch_shift_amp": 8,
+    "glitch_band_min": 10,
+    "glitch_band_max": 24,
+    "glitch_columns_step": 160,
+    "glitch_column_width": 8,
+    "glitch_column_alpha": 45,
+    "glitch_band_alpha": 30,
+    "neon_lines": 24,
+    "neon_color": "#00ffff",
+    "neon_alpha": 160,
+    "vertical_streak_step": 48,
+    "vertical_streak_alpha": 22
+  },
+  "occlusion": {
+    "check_work_area": true,
+    "tolerance": 4,
+    "pause_on_occlude": true
+  }
+}

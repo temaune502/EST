@@ -1,0 +1,47 @@
+import std
+import eco
+
+def on_message(payload):
+    std.log("--- Message received in Fast ---")
+    std.log("Payload: " + str(payload))
+
+def main():
+    std.log("--- Testing Eco System Integration ---")
+    
+    # Ініціалізація з колбеком
+    eco.Eco.init("FastScript.ids", on_message)
+    #eco.Eco.broadcast
+    # Затримка для встановлення з'єднання (handshake)
+    std.log("Waiting for connection...")
+    
+    # Тест: Перемикання ефекту
+    std.log("Switching effect to matrix...")
+    eco.Eco.switch_effect("matrix")
+    
+    # Тест: Оновлення віджета
+    std.log("Updating widget_0...")
+    config = {
+        "x": 100,
+        "y": 100,
+        "color": [255, 255, 255]
+    }
+    eco.Eco.update_widget("widget_0", config)
+    
+    # Тест: Завантаження пресету
+    std.log("Loading preset: space_style...")
+    std.delay(2000)
+    eco.Eco.load_preset("space_style")
+    std.delay(2000)
+    eco.Eco.switch_effect("space")
+    std.delay(2000)
+    eco.Eco.set_show_background(True)
+
+
+    std.System.sleep(1000)
+
+    eco.Eco.set_show_background(False)
+    eco.Eco.load_preset("main")
+    
+    std.log("Eco tests finished.")
+
+main()

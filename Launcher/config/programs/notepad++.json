@@ -1,0 +1,16 @@
+{
+    "name": "Notepad++",
+    "path": "C:\\Program Files\\Notepad++\\notepad++.exe",
+    "workdir": "C:\\Program Files\\Notepad++",
+    "args": "",
+    "icon": "icons\\notepad.png",
+    "color": "#d8db44",
+    "run_native": false,
+    "background_worker": false,
+    "hidden": false,
+    "launches": 1,
+    "pos": [
+        10,
+        530
+    ]
+}

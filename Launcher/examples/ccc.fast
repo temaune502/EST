@@ -1,0 +1,13 @@
+import std
+import control
+
+def main():
+    std.log("Автоклікер запущено. Натисніть 'q' для зупинки.")
+    
+    while not control.Keyboard.is_pressed("q"):
+        control.Mouse.left_click()
+        std.sleep(100) # 100 мс затримка
+        
+    std.log("Роботу завершено.")
+
+main()
